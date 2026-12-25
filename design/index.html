@@ -20,11 +20,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 .s4{background-image:url(img/fogo.jpg)}
 .faixa{background-size:auto 128%;transition:background-size 1s ease}
 .faixa:hover{text-decoration:none;background-size:auto 136%}
+@media (max-width:1380px){
+.barra{flex-wrap:wrap!important;gap:14px 20px!important}
+.menu{order:3;width:100%;gap:26px!important;overflow-x:auto;white-space:nowrap;padding:12px 0}
+}
 @media (max-width:900px){
 .painel{width:100%!important}
 .metade{flex-basis:100%!important}
-.barra{flex-wrap:wrap!important;gap:14px 20px!important}
-.menu{order:3;width:100%;gap:26px!important;overflow-x:auto;white-space:nowrap;padding:12px 0}
 .quatro{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .temporada{grid-template-columns:minmax(0,1fr)!important}
 .temporada>a{grid-row:auto!important;min-height:380px!important}
