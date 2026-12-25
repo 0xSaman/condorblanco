@@ -8,7 +8,7 @@ Baixe o repositório e abra `design/index.html` no navegador. Não precisa insta
 
 | Arquivo | Tela |
 |---|---|
-| `design/index.html` | Página inicial. Clique em Terra, Água, Ar e Fogo para mudar a luz da montanha |
+| `design/index.html` | Página inicial: quatro elementos, Verão na Montanha, Retiro Atman, formação, agenda com filtros e canais |
 | `design/retiro.html` | Página de um retiro, no celular |
 | `design/jornada.html` | Área do aluno, no celular |
 | `design/guia-visual.html` | Cores, letras, cartões e botões |
@@ -19,7 +19,8 @@ Direção visual em avaliação. Ainda não há aplicação, login, banco de dad
 
 ## Conteúdo
 
-- As datas do Verão na Montanha 2027 são as divulgadas pela Condor Blanco.
-- A agenda das cidades, a aluna e a situação das inscrições são fictícias.
+- Programas e datas vêm das páginas públicas da Condor Blanco, conferidas em 25/12/2026. Os botões levam às páginas oficiais.
+- `design/dados/eventos.json` reúne eventos, programas e canais, com a fonte de cada item e o que falta confirmar. As telas ainda não leem esse arquivo: ao mudar um dado, atualize os dois.
+- A aluna e a situação das inscrições são fictícias.
 - As paisagens foram criadas para este projeto. O nome no topo é provisório e não é o logo da organização.
 - Letras: IM Fell English (licença em `design/fontes`) e DM Sans, carregada do Google Fonts.

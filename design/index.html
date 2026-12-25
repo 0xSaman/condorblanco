@@ -21,11 +21,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 .faixa{background-size:auto 128%;transition:background-size 1s ease}
 .faixa:hover{text-decoration:none;background-size:auto 136%}
 @media (max-width:900px){
-.menu{display:none!important}
+.barra{flex-wrap:wrap!important;gap:14px 20px!important}
+.menu{order:3;width:100%;gap:26px!important;overflow-x:auto;white-space:nowrap;padding:12px 0}
 .quatro{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .temporada{grid-template-columns:minmax(0,1fr)!important}
 .temporada>a{grid-row:auto!important;min-height:380px!important}
 .linha{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+.duas{grid-template-columns:minmax(0,1fr)!important}
 }
 @media (prefers-reduced-motion:reduce){.luz,.faixa{transition:none}}
 </style>
@@ -44,14 +46,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 
 <div class="luz" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(14,5,8,.55) 0%, rgba(14,5,8,0) 22%), linear-gradient(0deg, rgba(14,5,3,.9) 0%, rgba(14,5,3,.6) 15%, rgba(14,5,3,0) 26%), linear-gradient(90deg, rgba(14,5,3,.62) 0%, rgba(14,5,3,.4) 32%, rgba(14,5,3,0) 50%)"></div>
 
-<nav aria-label="Principal" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 30px clamp(20px, 5vw, 72px)">
+<nav aria-label="Principal" class="barra" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 30px clamp(20px, 5vw, 72px)">
 <a href="#topo" style="font-family: 'IM Fell English SC', serif; font-size: 27px; line-height: 1; letter-spacing: .01em; white-space: nowrap">Condor Blanco</a>
 <div class="menu" style="display: flex; gap: 34px; font-size: 16px; font-weight: 500">
 <a href="#escolas">Escolas</a>
-<a href="#agenda">Eventos</a>
-<a href="#agenda">Expedições</a>
+<a href="#agenda">Agenda</a>
 <a href="#montanha">Verão Montanha</a>
-<a href="#agenda">Cidades</a>
+<a href="#atman">Retiro Atman</a>
+<a href="#formacao">Formação</a>
+<a href="#participe">Participe</a>
 </div>
 <div style="display: flex; align-items: center; gap: 22px; font-size: 16px; font-weight: 500">
 <a href="#topo" aria-label="Ver em espanhol">ES</a>
@@ -115,62 +118,140 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 <img src="img/soma.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <span style="position: relative; flex: 1; padding: 190px 34px 34px; background: linear-gradient(0deg, rgba(18,16,28,.93) 0%, rgba(18,16,28,.66) 58%, rgba(18,16,28,0) 100%)"><span style="display: block; font-size: 20px; font-weight: 500">11 a 18 de janeiro</span><span style="display: block; margin-top: 6px; font-family: 'IM Fell English', serif; font-size: clamp(52px, 5.4vw, 80px); line-height: .98; letter-spacing: -.015em">Soma Soul</span><span style="display: block; margin-top: 16px; font-size: 18px; max-width: 34ch">Retiro somático e sensorial para voltar ao corpo com atenção.</span><span style="display: inline-flex; align-items: center; min-height: 50px; margin-top: 24px; padding: 0 26px; background: #edf2ec; color: #17281f; font-weight: 600; border-radius: 3px">Conhecer o retiro</span></span>
 </a>
-<a href="#montanha" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
+<a href="https://condorblanco.com/evento-verao" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
 <img src="img/surya.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%">
 <span style="position: relative; flex: 1; padding: 110px 24px 24px; background: linear-gradient(0deg, rgba(36,20,6,.92) 0%, rgba(36,20,6,.62) 58%, rgba(36,20,6,0) 100%)"><span style="display: block">18 a 25 de janeiro</span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 36px; line-height: 1.05">Surya Week</span><span style="display: block; margin-top: 4px">Retiro iniciático</span></span>
 </a>
-<a href="#montanha" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
+<a href="https://condorblanco.com/visaodofalcao" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
 <img src="img/visao.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%">
 <span style="position: relative; flex: 1; padding: 110px 24px 24px; background: linear-gradient(0deg, rgba(14,30,30,.94) 0%, rgba(14,30,30,.68) 58%, rgba(14,30,30,0) 100%)"><span style="display: block">25 de janeiro a 3 de fevereiro</span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 36px; line-height: 1.05">Busca de Visão</span><span style="display: block; margin-top: 4px">Rito de passagem ancestral</span></span>
 </a>
-<a href="#montanha" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
+<a href="https://www.instagram.com/condorblancooficial/" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
 <img src="img/tipi.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
 <span style="position: relative; flex: 1; padding: 110px 24px 24px; background: linear-gradient(0deg, rgba(6,12,26,.92) 0%, rgba(6,12,26,.62) 58%, rgba(6,12,26,0) 100%)"><span style="display: block">25 de janeiro a 3 de fevereiro</span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 36px; line-height: 1.05">Tipi da Lua</span><span style="display: block; margin-top: 4px">Retiro feminino</span></span>
 </a>
-<a href="#montanha" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
+<a href="https://www.instagram.com/condorblancooficial/" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
 <img src="img/yaikin.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%">
 <span style="position: relative; flex: 1; padding: 110px 24px 24px; background: linear-gradient(0deg, rgba(14,24,10,.94) 0%, rgba(14,24,10,.68) 58%, rgba(14,24,10,0) 100%)"><span style="display: block">3 a 17 de fevereiro</span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 36px; line-height: 1.05">Seminário Yaikin</span><span style="display: block; margin-top: 4px">Imersão na montanha</span></span>
 </a>
 </div>
 </section>
 
-<section id="agenda" style="padding: 120px clamp(20px, 5vw, 72px) 120px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 60px; margin-bottom: 40px">
-<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; max-width: 12ch">Perto de você</h2>
-<p style="margin: 0; max-width: 40ch; font-size: 18px">Agenda de exemplo, para mostrar como cada cidade publicaria seus próprios encontros.</p>
+<section id="atman" class="s1" style="position: relative; background-size: cover; background-position: 30% 40%; color: #fff">
+<div class="duas" style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px 90px; align-items: end; min-height: 800px; box-sizing: border-box; padding: 120px clamp(20px, 5vw, 72px); background: linear-gradient(180deg, rgba(20,16,8,.36) 0%, rgba(20,16,8,.72) 48%, rgba(20,16,8,.9) 100%)">
+<div>
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; max-width: 15ch">Uma cabana e o seu silêncio</h2>
+<p style="margin: 24px 0 0; font-size: 20px; max-width: 40ch">O Retiro Atman é vivido em uma cabana na Montanha, no seu próprio ritmo, com orientação da equipe.</p>
+<p style="margin: 14px 0 0; font-size: 18px; max-width: 44ch">A primeira etapa tem 7 dias de prática e pede 10 na montanha. As seguintes, de 14 dias a 3 meses, se abrem uma depois da outra.</p>
+<a href="https://atman.condorblanco.com/" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 3px; font-weight: 600; margin-top: 30px; background: #f3dcbc; color: #1d160a">Conhecer o Retiro Atman</a>
+</div>
+<div>
+<h3 style="margin: 0 0 14px; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 30px; line-height: 1.1">Saídas deste verão</h3>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.3); columns: 2; column-gap: 32px"><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">26 dez a 4 jan</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">2 jan a 11 jan</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">11 jan a 20 jan</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">18 jan a 27 jan</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">25 jan a 3 fev</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">1 fev a 10 fev</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">8 fev a 17 fev</li></ul>
+</div>
+</div>
+</section>
+
+<section id="formacao" style="padding: 120px clamp(20px, 5vw, 72px)">
+<div class="duas" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px 72px; align-items: start">
+<div>
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; max-width: 15ch">Formar-se para cuidar</h2>
+<p style="margin: 26px 0 0; font-size: 24px; line-height: 1.35; font-weight: 600; max-width: 30ch">Pós-graduação em Psicologia Aplicada e Terapias Integrativas</p>
+<p style="margin: 12px 0 0; font-size: 18px; max-width: 52ch">Para psicólogos, terapeutas, educadores e profissionais da saúde e do desenvolvimento humano. É preciso ter graduação.</p>
+<dl class="quatro" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 38px 0 0; padding: 22px 0 0; border-top: 1.5px solid #17281f">
+<div><dt style="font-size: 16px">Início</dt><dd style="margin: 4px 0 0; font-size: 21px; font-weight: 600; line-height: 1.25">20 fev 2027</dd></div>
+<div><dt style="font-size: 16px">Duração</dt><dd style="margin: 4px 0 0; font-size: 21px; font-weight: 600; line-height: 1.25">12 meses, 400&nbsp;h</dd></div>
+<div><dt style="font-size: 16px">Aulas</dt><dd style="margin: 4px 0 0; font-size: 21px; font-weight: 600; line-height: 1.25">Online, ao vivo</dd></div>
+<div><dt style="font-size: 16px">Certificado</dt><dd style="margin: 4px 0 0; font-size: 21px; font-weight: 600; line-height: 1.25">Faculdade CDPI</dd></div>
+</dl>
+<a href="https://pos.condorblanco.com/" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 3px; font-weight: 600; margin-top: 34px; background: #17281f; color: #edf2ec">Ver a pós-graduação</a>
+</div>
+<a href="https://longeva.condorblanco.com/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 60px; box-sizing: border-box; min-height: 480px; padding: 34px; background: #175c69; color: #fff; border-radius: 4px">
+<span style="font-size: 20px; font-weight: 600">Masterclass gratuita</span>
+<span><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 40px; line-height: 1.08; text-wrap: balance">Saúde integral da mulher na segunda metade da vida</span><span style="display: block; margin-top: 20px; font-size: 20px; font-weight: 600">7 de janeiro, 19h</span><span style="display: block">Horário de Brasília, pelo Zoom</span><span style="display: block; margin-top: 14px">Para profissionais que atendem mulheres a partir dos 40 anos.</span></span>
+</a>
+</div>
+</section>
+
+<section id="agenda" style="padding: 0 clamp(20px, 5vw, 72px) 120px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 60px; padding-top: 110px; margin-bottom: 40px; border-top: 1px solid #b9c6bb">
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; max-width: 12ch">Próximas datas</h2>
+<div role="group" aria-label="Filtrar a agenda" style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" data-filtro="todos" aria-pressed="true" style="min-height: 46px; padding: 0 20px; border-radius: 3px; border: 1.5px solid #17281f; background: #17281f; color: #edf2ec; font-size: 17px; font-weight: 500; cursor: pointer">Tudo</button>
+<button type="button" data-filtro="montanha" aria-pressed="false" style="min-height: 46px; padding: 0 20px; border-radius: 3px; border: 1.5px solid #17281f; background: transparent; color: #17281f; font-size: 17px; font-weight: 500; cursor: pointer">Na montanha</button>
+<button type="button" data-filtro="online" aria-pressed="false" style="min-height: 46px; padding: 0 20px; border-radius: 3px; border: 1.5px solid #17281f; background: transparent; color: #17281f; font-size: 17px; font-weight: 500; cursor: pointer">Online</button>
+<button type="button" data-filtro="formacao" aria-pressed="false" style="min-height: 46px; padding: 0 20px; border-radius: 3px; border: 1.5px solid #17281f; background: transparent; color: #17281f; font-size: 17px; font-weight: 500; cursor: pointer">Formação</button>
+
+</div>
 </div>
 <div style="border-top: 1.5px solid #17281f">
-<a href="#agenda" class="linha" style="display: grid; grid-template-columns: 190px minmax(0, 1fr) 220px 170px; gap: 28px; align-items: center; padding: 24px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 24px; font-weight: 500; line-height: 1">16 jan</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Roda de tambores ao entardecer</span>
-<span>São Paulo, Brasil</span>
-<span style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: #9a3415"><svg width="22" height="20" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h22L13 2z"></path></svg>Fogo</span>
+<a href="https://longeva.condorblanco.com/" class="linha" data-tipos="online formacao" data-fim="2027-01-07" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
+<span style="font-size: 21px; font-weight: 500; line-height: 1.25">7 de janeiro, 19h</span>
+<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Saúde integral e desenvolvimento da mulher na segunda metade da vida</span>
+<span>Online</span>
+<span style="font-weight: 600">Gratuito</span>
 </a>
-<a href="#agenda" class="linha" style="display: grid; grid-template-columns: 190px minmax(0, 1fr) 220px 170px; gap: 28px; align-items: center; padding: 24px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 24px; font-weight: 500; line-height: 1">23 jan</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Manhã de silêncio e respiração</span>
-<span>Santiago, Chile</span>
-<span style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: #3f6073"><svg width="22" height="20" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h22L13 2zM7 11h12"></path></svg>Ar</span>
+<a href="https://condorblanco.com/evento-verao" class="linha" data-tipos="montanha" data-fim="2027-01-18" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
+<span style="font-size: 21px; font-weight: 500; line-height: 1.25">11 a 18 de janeiro</span>
+<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Soma Soul</span>
+<span>Montanha Condor Blanco, Chile</span>
+<span style="font-weight: 600">Retiro</span>
 </a>
-<a href="#agenda" class="linha" style="display: grid; grid-template-columns: 190px minmax(0, 1fr) 220px 170px; gap: 28px; align-items: center; padding: 24px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 24px; font-weight: 500; line-height: 1">6 fev</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Caminhada e trabalho com a terra</span>
-<span>Florianópolis, Brasil</span>
-<span style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: #7c4f22"><svg width="22" height="20" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h22L13 22zM7 13h12"></path></svg>Terra</span>
+<a href="https://condorblanco.com/evento-verao" class="linha" data-tipos="montanha" data-fim="2027-01-25" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
+<span style="font-size: 21px; font-weight: 500; line-height: 1.25">18 a 25 de janeiro</span>
+<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Surya Week</span>
+<span>Montanha Condor Blanco, Chile</span>
+<span style="font-weight: 600">Retiro</span>
 </a>
-<a href="#agenda" class="linha" style="display: grid; grid-template-columns: 190px minmax(0, 1fr) 220px 170px; gap: 28px; align-items: center; padding: 24px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 24px; font-weight: 500; line-height: 1">13 fev</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Círculo de escuta junto ao mar</span>
-<span>Lima, Peru</span>
-<span style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: #175c69"><svg width="22" height="20" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h22L13 22z"></path></svg>Água</span>
+<a href="https://condorblanco.com/visaodofalcao" class="linha" data-tipos="montanha" data-fim="2027-02-03" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
+<span style="font-size: 21px; font-weight: 500; line-height: 1.25">25 jan a 3 fev</span>
+<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Busca de Visão (Visão do Falcão)</span>
+<span>Montanha Condor Blanco, Chile</span>
+<span style="font-weight: 600">Retiro</span>
+</a>
+<a href="https://www.instagram.com/condorblancooficial/" class="linha" data-tipos="montanha" data-fim="2027-02-03" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
+<span style="font-size: 21px; font-weight: 500; line-height: 1.25">25 jan a 3 fev</span>
+<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Tipi da Lua</span>
+<span>Montanha Condor Blanco, Chile</span>
+<span style="font-weight: 600">Retiro</span>
+</a>
+<a href="https://www.instagram.com/condorblancooficial/" class="linha" data-tipos="montanha" data-fim="2027-02-17" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
+<span style="font-size: 21px; font-weight: 500; line-height: 1.25">3 a 17 de fevereiro</span>
+<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Seminário Yaikin</span>
+<span>Montanha Condor Blanco, Chile</span>
+<span style="font-weight: 600">Seminário</span>
+</a>
+<a href="https://pos.condorblanco.com/" class="linha" data-tipos="online formacao" data-fim="2027-02-20" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
+<span style="font-size: 21px; font-weight: 500; line-height: 1.25">20 de fevereiro</span>
+<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Pós-graduação em Psicologia Aplicada e Terapias Integrativas</span>
+<span>Online</span>
+<span style="font-weight: 600">Formação</span>
+</a>
+<a href="https://sintonize.condorblanco.com/" class="linha" data-tipos="online" data-fim="2027-05-15" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
+<span style="font-size: 21px; font-weight: 500; line-height: 1.25">15 de maio</span>
+<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Sintonize na Paz</span>
+<span>Online</span>
+<span style="font-weight: 600">Gratuito</span>
 </a>
 
 </div>
 </section>
 
+<section id="participe" style="padding: 120px clamp(20px, 5vw, 72px); background: #17281f; color: #edf2ec">
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; max-width: 16ch; margin-bottom: 56px">Comece de onde você está</h2>
+<div class="duas" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 44px">
+<a href="https://sintonize.condorblanco.com/" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Sintonize na Paz</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Meditação online e gratuita pela paz. A próxima é em 15 de maio.</span></a>
+<a href="https://condorblanco.com/kainapi" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Kainapi</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Cerimônia da tenda de suor. Novas datas em breve.</span></a>
+<a href="https://chat.whatsapp.com/Gm5ObmMU4ZCFciKecLclm5" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Grupo VIP</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Práticas e aulas online, pelo WhatsApp.</span></a>
+<a href="https://condorblanco.com/newsletter-ptbr" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Newsletter</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Escolha os retiros que interessam e receba as novidades.</span></a>
+<a href="https://youtube.com/CondorBlancoTVoficial" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Condor Blanco TV</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Vídeos e ensinamentos no YouTube.</span></a>
+<a href="https://wa.me/message/KH5TM2JQBVXQI1" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Fale com a equipe</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Tire dúvidas pelo WhatsApp antes de escolher.</span></a>
+</div>
+</section>
+
 <footer style="padding: 56px clamp(20px, 5vw, 72px); background: #0f1c15; color: #ccd8cd; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 60px">
 <span style="font-family: 'IM Fell English SC', serif; font-size: 27px; line-height: 1.2; color: #edf2ec">Condor Blanco</span>
-<span style="max-width: 62ch; font-size: 16px">Proposta de design. As datas do Verão na Montanha são as publicadas pela Condor Blanco; a agenda das cidades é fictícia. Paisagens criadas para este projeto.</span>
+<span style="max-width: 62ch; font-size: 16px">Proposta de design, não é o site oficial. Programas e datas conferidos nas páginas públicas da Condor Blanco em 25 de dezembro de 2026. Paisagens criadas para este projeto.</span>
 </footer>
 </div>
 <script>
@@ -233,6 +314,21 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
     });
   };
   botoes.forEach((b, i) => b.addEventListener('click', () => escolher(i)));
+
+  // Agenda: esconde o que já passou e filtra por tipo
+  const hoje = new Date().toLocaleDateString('sv-SE');
+  const linhas = [...document.querySelectorAll('[data-tipos]')].filter((l) => l.dataset.fim >= hoje || (l.remove(), false));
+  const filtros = [...document.querySelectorAll('[data-filtro]')];
+  filtros.forEach((b) => b.addEventListener('click', () => {
+    filtros.forEach((x) => {
+      const ativo = x === b;
+      x.setAttribute('aria-pressed', String(ativo));
+      x.style.background = ativo ? '#17281f' : 'transparent';
+      x.style.color = ativo ? '#edf2ec' : '#17281f';
+    });
+    const f = b.dataset.filtro;
+    linhas.forEach((l) => { l.style.display = f === 'todos' || l.dataset.tipos.split(' ').includes(f) ? 'grid' : 'none'; });
+  }));
 })();
 </script>
 </body>

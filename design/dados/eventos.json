@@ -1,0 +1,243 @@
+{
+  "verificado_em": "2026-12-25",
+  "aviso": "Informações públicas da Condor Blanco reunidas para o protótipo. Confirmar com a organização antes de usar em produção.",
+  "eventos": [
+    {
+      "id": "masterclass-longeva",
+      "nome": "Saúde integral e desenvolvimento da mulher na segunda metade da vida",
+      "tipo": "masterclass",
+      "inicio": "2027-01-07",
+      "fim": "2027-01-07",
+      "modalidade": "online",
+      "local": "Zoom",
+      "inscricao": "formulario",
+      "url": "https://longeva.condorblanco.com/",
+      "fonte": "https://longeva.condorblanco.com/",
+      "hora": "19:00",
+      "fuso": "America/Sao_Paulo",
+      "gratuito": true,
+      "publico": "Profissionais que atendem mulheres a partir dos 40 anos",
+      "conducao": [
+        "Sol Deva Nita",
+        "Vanessa Lamty",
+        "Solange Silexi"
+      ]
+    },
+    {
+      "id": "soma-soul-2027",
+      "nome": "Soma Soul",
+      "tipo": "retiro",
+      "inicio": "2027-01-11",
+      "fim": "2027-01-18",
+      "modalidade": "presencial",
+      "local": "Montanha Condor Blanco, Chile",
+      "inscricao": "entrevista",
+      "url": "https://condorblanco.com/evento-verao",
+      "fonte": "https://condorblanco.com/evento-verao",
+      "conducao": [
+        "Sol Deva Nita"
+      ]
+    },
+    {
+      "id": "surya-week-2027",
+      "nome": "Surya Week",
+      "tipo": "retiro",
+      "inicio": "2027-01-18",
+      "fim": "2027-01-25",
+      "modalidade": "presencial",
+      "local": "Montanha Condor Blanco, Chile",
+      "inscricao": "entrevista",
+      "url": "https://condorblanco.com/evento-verao",
+      "fonte": "https://condorblanco.com/evento-verao",
+      "conducao": [
+        "Suryavan Solar"
+      ]
+    },
+    {
+      "id": "busca-de-visao-2027",
+      "nome": "Busca de Visão (Visão do Falcão)",
+      "tipo": "retiro",
+      "inicio": "2027-01-25",
+      "fim": "2027-02-03",
+      "modalidade": "presencial",
+      "local": "Montanha Condor Blanco, Chile",
+      "inscricao": "entrevista",
+      "url": "https://condorblanco.com/visaodofalcao",
+      "fonte": "https://condorblanco.com/evento-verao",
+      "conducao": [
+        "Suryavan Solar",
+        "Sol Deva Nita"
+      ]
+    },
+    {
+      "id": "tipi-da-lua-2027",
+      "nome": "Tipi da Lua",
+      "tipo": "retiro",
+      "inicio": "2027-01-25",
+      "fim": "2027-02-03",
+      "modalidade": "presencial",
+      "local": "Montanha Condor Blanco, Chile",
+      "inscricao": "a_confirmar",
+      "url": "https://www.instagram.com/condorblancooficial/",
+      "fonte": "https://www.instagram.com/condorblancooficial/",
+      "publico": "Retiro feminino",
+      "a_confirmar": "Consta no calendário do Instagram, mas não na página do Verão 2027."
+    },
+    {
+      "id": "seminario-yaikin-2027",
+      "nome": "Seminário Yaikin",
+      "tipo": "seminario",
+      "inicio": "2027-02-03",
+      "fim": "2027-02-17",
+      "modalidade": "presencial",
+      "local": "Montanha Condor Blanco, Chile",
+      "inscricao": "a_confirmar",
+      "url": "https://www.instagram.com/condorblancooficial/",
+      "fonte": "https://www.instagram.com/condorblancooficial/",
+      "a_confirmar": "Consta no calendário do Instagram, mas não na página do Verão 2027."
+    },
+    {
+      "id": "pos-psicologia-2027",
+      "nome": "Pós-graduação em Psicologia Aplicada e Terapias Integrativas",
+      "tipo": "formacao",
+      "inicio": "2027-02-20",
+      "fim": null,
+      "modalidade": "online",
+      "local": "Aulas ao vivo",
+      "inscricao": "formulario",
+      "url": "https://pos.condorblanco.com/",
+      "fonte": "https://pos.condorblanco.com/",
+      "duracao_meses": 12,
+      "carga_horaria": 400,
+      "encontros": "Sábados, a cada quinze dias, das 8h30 às 18h",
+      "certificacao": "Faculdade CDPI",
+      "requisito": "Diploma de graduação"
+    },
+    {
+      "id": "sintonize-na-paz-2027-05",
+      "nome": "Sintonize na Paz",
+      "tipo": "meditacao",
+      "inicio": "2027-05-15",
+      "fim": "2027-05-15",
+      "modalidade": "online",
+      "local": "Transmissão ao vivo",
+      "inscricao": "formulario",
+      "url": "https://sintonize.condorblanco.com/",
+      "fonte": "https://sintonize.condorblanco.com/",
+      "gratuito": true,
+      "a_confirmar": "Horário não publicado."
+    }
+  ],
+  "programas": [
+    {
+      "id": "retiro-atman",
+      "nome": "Retiro Atman",
+      "tipo": "programa",
+      "modalidade": "presencial",
+      "local": "Montanha Condor Blanco, Chile",
+      "url": "https://atman.condorblanco.com/",
+      "inscricao": "entrevista",
+      "etapas": [
+        {
+          "id": "7-dias",
+          "dias_na_montanha": 10,
+          "requer": []
+        },
+        {
+          "id": "14-dias",
+          "requer": [
+            "7-dias"
+          ]
+        },
+        {
+          "id": "21-dias",
+          "requer": [
+            "7-dias",
+            "14-dias"
+          ]
+        },
+        {
+          "id": "28-dias",
+          "requer": [
+            "7-dias",
+            "14-dias",
+            "21-dias"
+          ]
+        },
+        {
+          "id": "3-meses",
+          "requer": [
+            "7-dias",
+            "14-dias",
+            "21-dias",
+            "28-dias"
+          ],
+          "aprovacao": "entrevista"
+        }
+      ],
+      "acomodacoes": [
+        "Cabana normal",
+        "Cabana premium"
+      ],
+      "saidas": [
+        {
+          "inicio": "2026-12-26",
+          "fim": "2027-01-04"
+        },
+        {
+          "inicio": "2027-01-02",
+          "fim": "2027-01-11"
+        },
+        {
+          "inicio": "2027-01-11",
+          "fim": "2027-01-20"
+        },
+        {
+          "inicio": "2027-01-18",
+          "fim": "2027-01-27"
+        },
+        {
+          "inicio": "2027-01-25",
+          "fim": "2027-02-03"
+        },
+        {
+          "inicio": "2027-02-01",
+          "fim": "2027-02-10"
+        },
+        {
+          "inicio": "2027-02-08",
+          "fim": "2027-02-17"
+        }
+      ],
+      "a_confirmar": "A página não deixa claro a qual etapa os preços se referem."
+    },
+    {
+      "id": "kainapi",
+      "nome": "Kainapi",
+      "tipo": "cerimonia",
+      "modalidade": "presencial",
+      "url": "https://condorblanco.com/kainapi",
+      "inscricao": "whatsapp",
+      "saidas": [],
+      "a_confirmar": "Cidades e datas ainda não publicadas."
+    }
+  ],
+  "canais": [
+    {
+      "nome": "Newsletter",
+      "url": "https://condorblanco.com/newsletter-ptbr"
+    },
+    {
+      "nome": "Grupo VIP no WhatsApp",
+      "url": "https://chat.whatsapp.com/Gm5ObmMU4ZCFciKecLclm5"
+    },
+    {
+      "nome": "Condor Blanco TV",
+      "url": "https://youtube.com/CondorBlancoTVoficial"
+    },
+    {
+      "nome": "Falar com a equipe",
+      "url": "https://wa.me/message/KH5TM2JQBVXQI1"
+    }
+  ]
+}
