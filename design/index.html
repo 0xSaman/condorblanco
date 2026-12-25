@@ -44,7 +44,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 <span>Demonstração: {{ligados}} de {{total}} ligados</span>
 <button type="button" onClick="{{ abrir }}" aria-expanded="{{painelAberto}}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 3px; background: #f0b45a; color: #14201a; font-size: 16px; font-weight: 600; cursor: pointer">Módulos</button>
 </div>
-<header style="position: relative; min-height: 860px; overflow: hidden; background: #17281f; display: flex; flex-direction: column; justify-content: space-between; color: {{ink}}">
+<header style="position: relative; min-height: 820px; overflow: hidden; background: #17281f; display: flex; flex-direction: column; justify-content: space-between; color: {{ink}}">
 <sc-for list="{{luzes}}" as="l">
 <div class="{{l.cls}}" aria-hidden="true" style="position: absolute; inset: 0; background-size: cover; background-position: 62% 40%; opacity: {{l.on}}"></div>
 </sc-for>
@@ -109,15 +109,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 <p style="margin: 0; max-width: 40ch; font-size: 18px; color: #ccd8cd">Três retiros em janeiro e fevereiro, no santuário natural da Condor Blanco, nos Andes chilenos. A inscrição começa com uma conversa.</p>
 </div>
 <div class="temporada" style="display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px">
-<a href="retiro.html" style="grid-row: span 2; position: relative; min-height: 780px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
+<a href="retiro.html" style="grid-row: span 2; position: relative; min-height: 720px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
 <img src="img/soma.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <span style="position: relative; flex: 1; padding: 190px 34px 34px; background: linear-gradient(0deg, rgba(18,16,28,.93) 0%, rgba(18,16,28,.66) 58%, rgba(18,16,28,0) 100%)"><span style="display: block; font-size: 20px; font-weight: 500">11 a 18 de janeiro</span><span style="display: block; margin-top: 6px; font-family: 'IM Fell English', serif; font-size: clamp(52px, 5.4vw, 80px); line-height: .98; letter-spacing: -.015em">Soma Soul</span><span style="display: block; margin-top: 16px; font-size: 18px; max-width: 34ch">Retiro somático e sensorial para voltar ao corpo com atenção.</span><span style="display: inline-flex; align-items: center; min-height: 50px; margin-top: 24px; padding: 0 26px; background: #edf2ec; color: #17281f; font-weight: 600; border-radius: 3px">Conhecer o retiro</span></span>
 </a>
-<a href="https://condorblanco.com/evento-verao" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
+<a href="https://condorblanco.com/evento-verao" style="position: relative; min-height: 350px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
 <img src="img/surya.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%">
 <span style="position: relative; flex: 1; padding: 110px 24px 24px; background: linear-gradient(0deg, rgba(36,20,6,.92) 0%, rgba(36,20,6,.62) 58%, rgba(36,20,6,0) 100%)"><span style="display: block">18 a 25 de janeiro</span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 36px; line-height: 1.05">Surya Week</span><span style="display: block; margin-top: 4px">Retiro iniciático</span></span>
 </a>
-<a href="https://www.instagram.com/condorblancooficial/" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
+<a href="https://www.instagram.com/condorblancooficial/" style="position: relative; min-height: 350px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
 <img src="img/tipi.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%">
 <span style="position: relative; flex: 1; padding: 110px 24px 24px; background: linear-gradient(0deg, rgba(6,12,26,.92) 0%, rgba(6,12,26,.62) 58%, rgba(6,12,26,0) 100%)"><span style="display: block">25 de janeiro a 3 de fevereiro</span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 36px; line-height: 1.05">Tipi da Lua</span><span style="display: block; margin-top: 4px">Retiro feminino</span></span>
 </a>
@@ -127,7 +127,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 <sc-if value="{{on.jornadas}}">
 <section style="display: flex; flex-wrap: wrap; background: #17281f">
 <sc-if value="{{on.busca}}">
-<article id="busca" class="metade" style="flex: 1 1 0; position: relative; min-height: 760px; display: flex; align-items: flex-end; overflow: hidden; color: #fff">
+<article id="busca" class="metade" style="flex: 1 1 0; position: relative; min-height: 680px; display: flex; align-items: flex-end; overflow: hidden; color: #fff">
 <img src="img/visao.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%">
 <div style="position: relative; flex: 1; padding: 220px clamp(20px, 5vw, 72px) 64px; background: linear-gradient(0deg, rgba(14,30,30,.95) 0%, rgba(14,30,30,.74) 55%, rgba(14,30,30,0) 100%)">
 <p style="margin: 0; font-size: 20px; font-weight: 500">25 de janeiro a 3 de fevereiro</p>
@@ -138,7 +138,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 </article>
 </sc-if>
 <sc-if value="{{on.yaikin}}">
-<article id="yaikin" class="metade" style="flex: 1 1 0; position: relative; min-height: 760px; display: flex; align-items: flex-end; overflow: hidden; color: #fff">
+<article id="yaikin" class="metade" style="flex: 1 1 0; position: relative; min-height: 680px; display: flex; align-items: flex-end; overflow: hidden; color: #fff">
 <img src="img/yaikin.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%">
 <div style="position: relative; flex: 1; padding: 220px clamp(20px, 5vw, 72px) 64px; background: linear-gradient(0deg, rgba(14,24,10,.95) 0%, rgba(14,24,10,.74) 55%, rgba(14,24,10,0) 100%)">
 <p style="margin: 0; font-size: 20px; font-weight: 500">A partir de 14 de fevereiro</p>
@@ -152,7 +152,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 </sc-if>
 <sc-if value="{{on.atman}}">
 <section id="atman" class="s1" style="position: relative; background-size: cover; background-position: 30% 40%; color: #fff">
-<div class="duas" style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px 90px; align-items: end; min-height: 800px; box-sizing: border-box; padding: 120px clamp(20px, 5vw, 72px); background: linear-gradient(180deg, rgba(20,16,8,.36) 0%, rgba(20,16,8,.72) 48%, rgba(20,16,8,.9) 100%)">
+<div class="duas" style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px 90px; align-items: end; min-height: 720px; box-sizing: border-box; padding: 120px clamp(20px, 5vw, 72px); background: linear-gradient(180deg, rgba(20,16,8,.36) 0%, rgba(20,16,8,.72) 48%, rgba(20,16,8,.9) 100%)">
 <div>
 <h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; max-width: 15ch">Uma cabana e o seu silêncio</h2>
 <p style="margin: 24px 0 0; font-size: 20px; max-width: 40ch">O Retiro Atman é vivido em uma cabana na Montanha, no seu próprio ritmo, com orientação da equipe.</p>
@@ -168,7 +168,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 </sc-if>
 <sc-if value="{{on.kainapi}}">
 <section id="kainapi" class="s4" style="background-size: cover; background-position: 62% 40%; color: #fff">
-<div class="fogueira" style="min-height: 960px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 110px clamp(20px, 5vw, 72px); background: linear-gradient(90deg, rgba(20,7,4,.93) 0%, rgba(20,7,4,.84) 40%, rgba(20,7,4,0) 68%)">
+<div class="fogueira" style="min-height: 900px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 110px clamp(20px, 5vw, 72px); background: linear-gradient(90deg, rgba(20,7,4,.93) 0%, rgba(20,7,4,.84) 40%, rgba(20,7,4,0) 68%)">
 <h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; font-size: clamp(56px, 7vw, 104px)">Kainapi</h2>
 <p style="margin: 20px 0 0; font-size: 20px; max-width: 36ch">Cerimônia da tenda de suor. Novas datas em breve.</p>
 <a href="https://condorblanco.com/kainapi" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 3px; font-weight: 600; align-self: flex-start; margin-top: 26px; background: #f6cdb8; color: #2a0d06">Conhecer o Kainapi</a>
@@ -214,7 +214,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 </sc-if>
 <sc-if value="{{on.agenda}}">
 <section id="agenda" style="padding: 0 clamp(20px, 5vw, 72px) 120px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 60px; padding-top: 110px; margin-bottom: 40px; border-top: 1px solid #b9c6bb">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 60px; padding-top: 84px; margin-bottom: 40px; border-top: 1px solid #b9c6bb">
 <h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; max-width: 12ch">Próximas datas</h2>
 <div role="group" aria-label="Filtrar a agenda" style="display: flex; flex-wrap: wrap; gap: 10px">
 <sc-for list="{{filtros}}" as="q">
@@ -250,7 +250,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 </section>
 </sc-if>
 <sc-if value="{{on.participe}}">
-<section id="participe" style="padding: 120px clamp(20px, 5vw, 72px); background: #17281f; color: #edf2ec">
+<section id="participe" style="padding: 100px clamp(20px, 5vw, 72px); background: #17281f; color: #edf2ec">
 <h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; max-width: 16ch; margin-bottom: 56px">Comece de onde você está</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px 44px">
 <sc-for list="{{canais}}" as="c">
