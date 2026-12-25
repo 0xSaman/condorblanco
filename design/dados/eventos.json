@@ -55,8 +55,8 @@
     },
     {
       "id": "busca-de-visao-2027",
-      "nome": "Busca de Visão (Visão do Falcão)",
-      "tipo": "retiro",
+      "nome": "Busca de Visão",
+      "tipo": "busca_de_visao",
       "inicio": "2027-01-25",
       "fim": "2027-02-03",
       "modalidade": "presencial",
@@ -87,14 +87,14 @@
       "id": "seminario-yaikin-2027",
       "nome": "Seminário Yaikin",
       "tipo": "seminario",
-      "inicio": "2027-02-03",
-      "fim": "2027-02-17",
+      "inicio": "2027-02-14",
+      "fim": null,
       "modalidade": "presencial",
       "local": "Montanha Condor Blanco, Chile",
       "inscricao": "a_confirmar",
-      "url": "https://www.instagram.com/condorblancooficial/",
-      "fonte": "https://www.instagram.com/condorblancooficial/",
-      "a_confirmar": "Consta no calendário do Instagram, mas não na página do Verão 2027."
+      "url": "https://wa.me/message/KH5TM2JQBVXQI1",
+      "fonte": "Informado pelo responsável do projeto em 25/12/2026",
+      "a_confirmar": "Data de término."
     },
     {
       "id": "pos-psicologia-2027",
@@ -219,7 +219,74 @@
       "url": "https://condorblanco.com/kainapi",
       "inscricao": "whatsapp",
       "saidas": [],
-      "a_confirmar": "Cidades e datas ainda não publicadas."
+      "a_confirmar": "Datas e lista completa de cidades. O site fala em 72 cidades, mas não as publica.",
+      "lugares": [
+        {
+          "pais": "Brasil",
+          "cidades": [
+            {
+              "nome": "Florianópolis",
+              "fonte": "https://www.instagram.com/condorblancooficial/",
+              "ano": 2026
+            },
+            {
+              "nome": "Rio de Janeiro",
+              "fonte": "https://evento.blinket.com.br/kainapi-rio-de-janeiro-primavera2022",
+              "ano": 2022
+            },
+            {
+              "nome": "São José do Rio Preto",
+              "fonte": "https://evento.blinket.com.br/kainapi-sjriopreto-inverno",
+              "ano": 2022
+            },
+            {
+              "nome": "Blumenau",
+              "fonte": "https://discover.events.com/br/santa-catarina/gaspar/e/tempo-livre/kainapi-ca-outono-2019-blumenau-itio-raio-sol-293419265",
+              "ano": 2019
+            },
+            {
+              "nome": "Belo Horizonte",
+              "fonte": "https://www.sympla.com.br/evento/seminario-kainapi-experience-condor-blanco-belo-horizonte/66726",
+              "ano": 2016
+            }
+          ]
+        },
+        {
+          "pais": "Chile",
+          "cidades": [
+            {
+              "nome": "Montanha Condor Blanco",
+              "fonte": "https://www.instagram.com/condorblancooficialesp/",
+              "ano": 2027
+            }
+          ]
+        },
+        {
+          "pais": "Colômbia",
+          "cidades": []
+        },
+        {
+          "pais": "Estados Unidos",
+          "cidades": []
+        },
+        {
+          "pais": "França",
+          "cidades": []
+        },
+        {
+          "pais": "México",
+          "cidades": []
+        },
+        {
+          "pais": "Peru",
+          "cidades": []
+        },
+        {
+          "pais": "Venezuela",
+          "cidades": []
+        }
+      ],
+      "fonte_paises": "https://yellow.place/es/c%C3%B3ndor-blanco-curarrehue-chile"
     }
   ],
   "canais": [

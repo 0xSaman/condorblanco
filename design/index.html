@@ -21,11 +21,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 .faixa{background-size:auto 128%;transition:background-size 1s ease}
 .faixa:hover{text-decoration:none;background-size:auto 136%}
 @media (max-width:900px){
+.painel{width:100%!important}
+.metade{flex-basis:100%!important}
 .barra{flex-wrap:wrap!important;gap:14px 20px!important}
 .menu{order:3;width:100%;gap:26px!important;overflow-x:auto;white-space:nowrap;padding:12px 0}
 .quatro{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .temporada{grid-template-columns:minmax(0,1fr)!important}
 .temporada>a{grid-row:auto!important;min-height:380px!important}
+.fogueira{background:rgba(20,7,4,.78)!important}
 .linha{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
 .duas{grid-template-columns:minmax(0,1fr)!important}
 }
@@ -33,28 +36,29 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 </style>
 </head>
 <body>
-<div style="font-family: 'DM Sans', sans-serif; color: #14201a; background: #e9eee9; font-size: 17px; line-height: 1.55">
+<noscript>Esta proposta precisa de JavaScript para aparecer.</noscript>
+<div id="app"></div>
+<template id="tela">
+<div id="topo-pagina" style="font-family: 'DM Sans', sans-serif; color: #14201a; background: #e9eee9; font-size: 17px; line-height: 1.55">
+<div style="position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; padding: 8px clamp(20px, 5vw, 72px); background: #0f1c15; color: #edf2ec; font-size: 16px">
+<span>Demonstração: {{ligados}} de {{total}} ligados</span>
+<button type="button" onClick="{{ abrir }}" aria-expanded="{{painelAberto}}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 3px; background: #f0b45a; color: #14201a; font-size: 16px; font-weight: 600; cursor: pointer">Módulos</button>
+</div>
+<header style="position: relative; min-height: 860px; overflow: hidden; background: #17281f; display: flex; flex-direction: column; justify-content: space-between; color: {{ink}}">
+<sc-for list="{{luzes}}" as="l">
+<div class="{{l.cls}}" aria-hidden="true" style="position: absolute; inset: 0; background-size: cover; background-position: 62% 40%; opacity: {{l.on}}"></div>
+</sc-for>
+<div class="luz" aria-hidden="true" style="position: absolute; inset: 0; opacity: {{escuro}}; background: linear-gradient(180deg, rgba(8,16,12,.62) 0%, rgba(8,16,12,0) 24%), linear-gradient(0deg, rgba(8,16,12,.86) 0%, rgba(8,16,12,.52) 34%, rgba(8,16,12,0) 66%)"></div>
+<div class="luz" aria-hidden="true" style="position: absolute; inset: 0; opacity: {{claro}}; background: linear-gradient(0deg, rgba(233,240,242,.94) 0%, rgba(233,240,242,.62) 34%, rgba(233,240,242,0) 64%)"></div>
 
-<header style="position: relative; min-height: 860px; overflow: hidden; background: #17281f; display: flex; flex-direction: column; justify-content: space-between; color: #ffffff">
-<div class="luz s1" aria-hidden="true" style="position: absolute; inset: 0; background-size: cover; background-position: 62% 40%; opacity: 0"></div>
-<div class="luz s2" aria-hidden="true" style="position: absolute; inset: 0; background-size: cover; background-position: 62% 40%; opacity: 1"></div>
-<div class="luz s3" aria-hidden="true" style="position: absolute; inset: 0; background-size: cover; background-position: 62% 40%; opacity: 0"></div>
-<div class="luz s4" aria-hidden="true" style="position: absolute; inset: 0; background-size: cover; background-position: 62% 40%; opacity: 0"></div>
-
-<div class="luz" aria-hidden="true" style="position: absolute; inset: 0; opacity: 1; background: linear-gradient(180deg, rgba(8,16,12,.62) 0%, rgba(8,16,12,0) 24%), linear-gradient(0deg, rgba(8,16,12,.86) 0%, rgba(8,16,12,.52) 34%, rgba(8,16,12,0) 66%)"></div>
-<div class="luz" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0; background: linear-gradient(0deg, rgba(233,240,242,.94) 0%, rgba(233,240,242,.62) 34%, rgba(233,240,242,0) 64%)"></div>
-
-<div class="luz" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(14,5,8,.55) 0%, rgba(14,5,8,0) 22%), linear-gradient(0deg, rgba(14,5,3,.9) 0%, rgba(14,5,3,.6) 15%, rgba(14,5,3,0) 26%), linear-gradient(90deg, rgba(14,5,3,.62) 0%, rgba(14,5,3,.4) 32%, rgba(14,5,3,0) 50%)"></div>
+<div class="luz" aria-hidden="true" style="position: absolute; inset: 0; opacity: {{brasa}}; background: linear-gradient(180deg, rgba(14,5,8,.55) 0%, rgba(14,5,8,0) 22%), linear-gradient(0deg, rgba(14,5,3,.9) 0%, rgba(14,5,3,.6) 15%, rgba(14,5,3,0) 26%), linear-gradient(90deg, rgba(14,5,3,.62) 0%, rgba(14,5,3,.4) 32%, rgba(14,5,3,0) 50%)"></div>
 
 <nav aria-label="Principal" class="barra" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 30px clamp(20px, 5vw, 72px)">
 <a href="#topo" style="font-family: 'IM Fell English SC', serif; font-size: 27px; line-height: 1; letter-spacing: .01em; white-space: nowrap">Condor Blanco</a>
 <div class="menu" style="display: flex; gap: 34px; font-size: 16px; font-weight: 500">
-<a href="#escolas">Escolas</a>
-<a href="#agenda">Agenda</a>
-<a href="#montanha">Verão Montanha</a>
-<a href="#atman">Retiro Atman</a>
-<a href="#formacao">Formação</a>
-<a href="#participe">Participe</a>
+<sc-for list="{{menu}}" as="m">
+<a href="{{m.href}}">{{m.nome}}</a>
+</sc-for>
 </div>
 <div style="display: flex; align-items: center; gap: 22px; font-size: 16px; font-weight: 500">
 <a href="#topo" aria-label="Ver em espanhol">ES</a>
@@ -63,57 +67,48 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 </nav>
 
 <div id="topo" style="position: relative; padding: 0 clamp(20px, 5vw, 72px) 40px">
-<h1 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(52px, 8.2vw, 124px); line-height: .96; letter-spacing: -.02em; max-width: 11ch; text-wrap: balance">Escute o que flui.</h1>
-<p style="margin: 22px 0 0; font-size: 20px; line-height: 1.5; max-width: 42ch">Encontros para sentir em tribo: serenidade, pertencimento e fluidez.</p>
+<h1 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(52px, 8.2vw, 124px); line-height: .96; letter-spacing: -.02em; max-width: 11ch; text-wrap: balance">{{frase}}</h1>
+<p style="margin: 22px 0 0; font-size: 20px; line-height: 1.5; max-width: 42ch">{{apoio}}</p>
 <div class="quatro" role="group" aria-label="Escolha um elemento" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin-top: 46px">
-<button type="button" data-luz="0" aria-pressed="false" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 0 0; background: none; border: 0; border-top: 1px solid currentColor; color: inherit; text-align: left; cursor: pointer; opacity: 0.86">
-<svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h22L13 22zM7 13h12"></path></svg>
-<span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 25px; line-height: 1.1">Terra</span><span style="display: block; font-size: 15px">Prosperidade e corpo</span></span>
+<sc-for list="{{luzes}}" as="l">
+<button type="button" onClick="{{ l.pick }}" aria-pressed="{{l.ativo}}" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 0 0; background: none; border: 0; border-top: {{l.traco}}; color: inherit; text-align: left; cursor: pointer; opacity: {{l.peso}}">
+<svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="{{l.sinal}}"></path></svg>
+<span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 25px; line-height: 1.1">{{l.nome}}</span><span style="display: block; font-size: 15px">{{l.tema}}</span></span>
 </button>
-<button type="button" data-luz="1" aria-pressed="true" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 0 0; background: none; border: 0; border-top: 3px solid currentColor; color: inherit; text-align: left; cursor: pointer; opacity: 1">
-<svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h22L13 22z"></path></svg>
-<span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 25px; line-height: 1.1">Água</span><span style="display: block; font-size: 15px">Felicidade e emoções</span></span>
-</button>
-<button type="button" data-luz="2" aria-pressed="false" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 0 0; background: none; border: 0; border-top: 1px solid currentColor; color: inherit; text-align: left; cursor: pointer; opacity: 0.86">
-<svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h22L13 2zM7 11h12"></path></svg>
-<span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 25px; line-height: 1.1">Ar</span><span style="display: block; font-size: 15px">Consciência e mente</span></span>
-</button>
-<button type="button" data-luz="3" aria-pressed="false" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 0 0; background: none; border: 0; border-top: 1px solid currentColor; color: inherit; text-align: left; cursor: pointer; opacity: 0.86">
-<svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h22L13 2z"></path></svg>
-<span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 25px; line-height: 1.1">Fogo</span><span style="display: block; font-size: 15px">Liberdade e espírito</span></span>
-</button>
-
+</sc-for>
 </div>
 </div>
 </header>
 
+<sc-if value="{{on.escolas}}">
 <section id="escolas" style="padding: 120px clamp(20px, 5vw, 72px) 130px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 60px; margin-bottom: 52px">
 <h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; max-width: 17ch; text-wrap: balance">A mesma montanha, quatro escolas</h2>
 <p style="margin: 0; max-width: 40ch; font-size: 18px">Cada pessoa chega por um lado. Escolha o elemento que chama você agora e veja os encontros, retiros e cursos que nascem dele.</p>
 </div>
 <div class="quatro" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0">
-<a class="faixa s1" href="#agenda" style="position: relative; min-height: 600px; display: flex; align-items: flex-end; color: #fff; background-position: 6% 30%">
+<a class="faixa s1" href="{{destino}}" style="position: relative; min-height: 600px; display: flex; align-items: flex-end; color: #fff; background-position: 6% 30%">
 <span style="flex: 1; padding: 150px 26px 28px; background: linear-gradient(0deg, rgba(26,18,8,.92) 0%, rgba(26,18,8,.66) 55%, rgba(26,18,8,0) 100%)"><span style="display: block; font-family: 'IM Fell English', serif; font-size: 38px; line-height: 1.05">Terra</span><span style="display: block; margin-top: 10px; font-weight: 600">Prosperidade e corpo</span><span style="display: block; margin-top: 4px; min-height: 3.1em">Disciplina, estabilidade, vitalidade.</span></span>
 </a>
-<a class="faixa s2" href="#agenda" style="position: relative; min-height: 600px; display: flex; align-items: flex-end; color: #fff; background-position: 34% 30%">
+<a class="faixa s2" href="{{destino}}" style="position: relative; min-height: 600px; display: flex; align-items: flex-end; color: #fff; background-position: 34% 30%">
 <span style="flex: 1; padding: 150px 26px 28px; background: linear-gradient(0deg, rgba(4,28,36,.94) 0%, rgba(4,28,36,.68) 55%, rgba(4,28,36,0) 100%)"><span style="display: block; font-family: 'IM Fell English', serif; font-size: 38px; line-height: 1.05">Água</span><span style="display: block; margin-top: 10px; font-weight: 600">Felicidade e emoções</span><span style="display: block; margin-top: 4px; min-height: 3.1em">Tribo, serenidade, pertencimento.</span></span>
 </a>
-<a class="faixa s3" href="#agenda" style="position: relative; min-height: 600px; display: flex; align-items: flex-end; color: #10262e; background-position: 62% 30%">
+<a class="faixa s3" href="{{destino}}" style="position: relative; min-height: 600px; display: flex; align-items: flex-end; color: #10262e; background-position: 62% 30%">
 <span style="flex: 1; padding: 150px 26px 28px; background: linear-gradient(0deg, rgba(232,240,243,.97) 0%, rgba(232,240,243,.78) 55%, rgba(232,240,243,0) 100%)"><span style="display: block; font-family: 'IM Fell English', serif; font-size: 38px; line-height: 1.05">Ar</span><span style="display: block; margin-top: 10px; font-weight: 600">Consciência e mente</span><span style="display: block; margin-top: 4px; min-height: 3.1em">Ensinamento, sabedoria, criatividade.</span></span>
 </a>
-<a class="faixa s4" href="#agenda" style="position: relative; min-height: 600px; display: flex; align-items: flex-end; color: #fff; background-position: 92% 30%">
+<a class="faixa s4" href="{{destino}}" style="position: relative; min-height: 600px; display: flex; align-items: flex-end; color: #fff; background-position: 92% 30%">
 <span style="flex: 1; padding: 150px 26px 28px; background: linear-gradient(0deg, rgba(24,6,4,.92) 0%, rgba(24,6,4,.6) 55%, rgba(24,6,4,0) 100%)"><span style="display: block; font-family: 'IM Fell English', serif; font-size: 38px; line-height: 1.05">Fogo</span><span style="display: block; margin-top: 10px; font-weight: 600">Liberdade e espírito</span><span style="display: block; margin-top: 4px; min-height: 3.1em">Legado, meditação, transcendência.</span></span>
 </a>
 </div>
 </section>
-
+</sc-if>
+<sc-if value="{{on.retiros}}">
 <section id="montanha" style="padding: 120px clamp(20px, 5vw, 72px) 130px; background: #17281f; color: #edf2ec">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 60px; margin-bottom: 52px">
-<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; max-width: 17ch; text-wrap: balance">Verão na Montanha, 2027</h2>
-<p style="margin: 0; max-width: 40ch; font-size: 18px; color: #ccd8cd">De 11 de janeiro a 17 de fevereiro, no santuário natural da Condor Blanco, nos Andes chilenos. Toda inscrição começa com uma conversa.</p>
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; max-width: 17ch; text-wrap: balance">Retiros de verão</h2>
+<p style="margin: 0; max-width: 40ch; font-size: 18px; color: #ccd8cd">Três retiros em janeiro e fevereiro, no santuário natural da Condor Blanco, nos Andes chilenos. A inscrição começa com uma conversa.</p>
 </div>
-<div class="temporada" style="display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 20px">
+<div class="temporada" style="display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px">
 <a href="retiro.html" style="grid-row: span 2; position: relative; min-height: 780px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
 <img src="img/soma.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <span style="position: relative; flex: 1; padding: 190px 34px 34px; background: linear-gradient(0deg, rgba(18,16,28,.93) 0%, rgba(18,16,28,.66) 58%, rgba(18,16,28,0) 100%)"><span style="display: block; font-size: 20px; font-weight: 500">11 a 18 de janeiro</span><span style="display: block; margin-top: 6px; font-family: 'IM Fell English', serif; font-size: clamp(52px, 5.4vw, 80px); line-height: .98; letter-spacing: -.015em">Soma Soul</span><span style="display: block; margin-top: 16px; font-size: 18px; max-width: 34ch">Retiro somático e sensorial para voltar ao corpo com atenção.</span><span style="display: inline-flex; align-items: center; min-height: 50px; margin-top: 24px; padding: 0 26px; background: #edf2ec; color: #17281f; font-weight: 600; border-radius: 3px">Conhecer o retiro</span></span>
@@ -122,21 +117,40 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 <img src="img/surya.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%">
 <span style="position: relative; flex: 1; padding: 110px 24px 24px; background: linear-gradient(0deg, rgba(36,20,6,.92) 0%, rgba(36,20,6,.62) 58%, rgba(36,20,6,0) 100%)"><span style="display: block">18 a 25 de janeiro</span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 36px; line-height: 1.05">Surya Week</span><span style="display: block; margin-top: 4px">Retiro iniciático</span></span>
 </a>
-<a href="https://condorblanco.com/visaodofalcao" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
-<img src="img/visao.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%">
-<span style="position: relative; flex: 1; padding: 110px 24px 24px; background: linear-gradient(0deg, rgba(14,30,30,.94) 0%, rgba(14,30,30,.68) 58%, rgba(14,30,30,0) 100%)"><span style="display: block">25 de janeiro a 3 de fevereiro</span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 36px; line-height: 1.05">Busca de Visão</span><span style="display: block; margin-top: 4px">Rito de passagem ancestral</span></span>
-</a>
 <a href="https://www.instagram.com/condorblancooficial/" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
-<img src="img/tipi.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
+<img src="img/tipi.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%">
 <span style="position: relative; flex: 1; padding: 110px 24px 24px; background: linear-gradient(0deg, rgba(6,12,26,.92) 0%, rgba(6,12,26,.62) 58%, rgba(6,12,26,0) 100%)"><span style="display: block">25 de janeiro a 3 de fevereiro</span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 36px; line-height: 1.05">Tipi da Lua</span><span style="display: block; margin-top: 4px">Retiro feminino</span></span>
-</a>
-<a href="https://www.instagram.com/condorblancooficial/" style="position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; display: flex; align-items: flex-end; color: #fff">
-<img src="img/yaikin.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%">
-<span style="position: relative; flex: 1; padding: 110px 24px 24px; background: linear-gradient(0deg, rgba(14,24,10,.94) 0%, rgba(14,24,10,.68) 58%, rgba(14,24,10,0) 100%)"><span style="display: block">3 a 17 de fevereiro</span><span style="display: block; font-family: 'IM Fell English', serif; font-size: 36px; line-height: 1.05">Seminário Yaikin</span><span style="display: block; margin-top: 4px">Imersão na montanha</span></span>
 </a>
 </div>
 </section>
-
+</sc-if>
+<sc-if value="{{on.jornadas}}">
+<section style="display: flex; flex-wrap: wrap; background: #17281f">
+<sc-if value="{{on.busca}}">
+<article id="busca" class="metade" style="flex: 1 1 0; position: relative; min-height: 760px; display: flex; align-items: flex-end; overflow: hidden; color: #fff">
+<img src="img/visao.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%">
+<div style="position: relative; flex: 1; padding: 220px clamp(20px, 5vw, 72px) 64px; background: linear-gradient(0deg, rgba(14,30,30,.95) 0%, rgba(14,30,30,.74) 55%, rgba(14,30,30,0) 100%)">
+<p style="margin: 0; font-size: 20px; font-weight: 500">25 de janeiro a 3 de fevereiro</p>
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; margin-top: 6px">Busca de Visão</h2>
+<p style="margin: 18px 0 0; font-size: 18px; max-width: 46ch">Um rito de passagem em três momentos: a preparação em grupo, um tempo a sós e em silêncio na natureza, e a volta para integrar o que foi vivido.</p>
+<a href="https://condorblanco.com/visaodofalcao" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 3px; font-weight: 600; margin-top: 26px; background: #edf2ec; color: #17281f">Conhecer a Busca de Visão</a>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{on.yaikin}}">
+<article id="yaikin" class="metade" style="flex: 1 1 0; position: relative; min-height: 760px; display: flex; align-items: flex-end; overflow: hidden; color: #fff">
+<img src="img/yaikin.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%">
+<div style="position: relative; flex: 1; padding: 220px clamp(20px, 5vw, 72px) 64px; background: linear-gradient(0deg, rgba(14,24,10,.95) 0%, rgba(14,24,10,.74) 55%, rgba(14,24,10,0) 100%)">
+<p style="margin: 0; font-size: 20px; font-weight: 500">A partir de 14 de fevereiro</p>
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; margin-top: 6px">Seminário Yaikin</h2>
+<p style="margin: 18px 0 0; font-size: 18px; max-width: 46ch">Uma imersão na Montanha Condor Blanco, com programação própria, separada dos retiros de verão.</p>
+<a href="https://wa.me/message/KH5TM2JQBVXQI1" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 3px; font-weight: 600; margin-top: 26px; background: #edf2ec; color: #17281f">Perguntar à equipe</a>
+</div>
+</article>
+</sc-if>
+</section>
+</sc-if>
+<sc-if value="{{on.atman}}">
 <section id="atman" class="s1" style="position: relative; background-size: cover; background-position: 30% 40%; color: #fff">
 <div class="duas" style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px 90px; align-items: end; min-height: 800px; box-sizing: border-box; padding: 120px clamp(20px, 5vw, 72px); background: linear-gradient(180deg, rgba(20,16,8,.36) 0%, rgba(20,16,8,.72) 48%, rgba(20,16,8,.9) 100%)">
 <div>
@@ -151,10 +165,32 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 </div>
 </div>
 </section>
-
+</sc-if>
+<sc-if value="{{on.kainapi}}">
+<section id="kainapi" class="s4" style="background-size: cover; background-position: 62% 40%; color: #fff">
+<div class="fogueira" style="min-height: 960px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 110px clamp(20px, 5vw, 72px); background: linear-gradient(90deg, rgba(20,7,4,.93) 0%, rgba(20,7,4,.84) 40%, rgba(20,7,4,0) 68%)">
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; font-size: clamp(56px, 7vw, 104px)">Kainapi</h2>
+<p style="margin: 20px 0 0; font-size: 20px; max-width: 36ch">Cerimônia da tenda de suor. Novas datas em breve.</p>
+<a href="https://condorblanco.com/kainapi" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 3px; font-weight: 600; align-self: flex-start; margin-top: 26px; background: #f6cdb8; color: #2a0d06">Conhecer o Kainapi</a>
+<h3 style="margin: 52px 0 16px; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 32px; line-height: 1.1">Onde a Condor Blanco está</h3>
+<div role="group" aria-label="Escolha um país" style="display: flex; flex-wrap: wrap; gap: 10px; max-width: 580px">
+<sc-for list="{{paises}}" as="p">
+<button type="button" onClick="{{ p.pick }}" aria-pressed="{{p.ativo}}" style="min-height: 46px; padding: 0 18px; border-radius: 3px; border: 1.5px solid #f6cdb8; background: {{p.fundo}}; color: {{p.tinta}}; font-size: 17px; font-weight: 500; cursor: pointer">{{p.nome}}</button>
+</sc-for>
+</div>
+<ul style="list-style: none; margin: 22px 0 0; padding: 0; max-width: 580px; border-top: 1px solid rgba(246,205,184,.45)">
+<sc-for list="{{lugares}}" as="c">
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 12px 0; border-bottom: 1px solid rgba(246,205,184,.45)"><span style="font-size: 19px; font-weight: 600">{{c.nome}}</span><span>{{c.nota}}</span></li>
+</sc-for>
+</ul>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{on.formacao}}">
 <section id="formacao" style="padding: 120px clamp(20px, 5vw, 72px)">
-<div class="duas" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px 72px; align-items: start">
-<div>
+<div style="display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: flex-start">
+<sc-if value="{{on.pos}}">
+<div class="metade" style="flex: 1.5 1 0; min-width: 0">
 <h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; max-width: 15ch">Formar-se para cuidar</h2>
 <p style="margin: 26px 0 0; font-size: 24px; line-height: 1.35; font-weight: 600; max-width: 30ch">Pós-graduação em Psicologia Aplicada e Terapias Integrativas</p>
 <p style="margin: 12px 0 0; font-size: 18px; max-width: 52ch">Para psicólogos, terapeutas, educadores e profissionais da saúde e do desenvolvimento humano. É preciso ter graduação.</p>
@@ -166,170 +202,224 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:4p
 </dl>
 <a href="https://pos.condorblanco.com/" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 3px; font-weight: 600; margin-top: 34px; background: #17281f; color: #edf2ec">Ver a pós-graduação</a>
 </div>
-<a href="https://longeva.condorblanco.com/" style="display: flex; flex-direction: column; justify-content: space-between; gap: 60px; box-sizing: border-box; min-height: 480px; padding: 34px; background: #175c69; color: #fff; border-radius: 4px">
+</sc-if>
+<sc-if value="{{on.masterclass}}">
+<a href="https://longeva.condorblanco.com/" class="metade" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; box-sizing: border-box; min-height: 480px; padding: 34px; background: #175c69; color: #fff; border-radius: 4px">
 <span style="font-size: 20px; font-weight: 600">Masterclass gratuita</span>
 <span><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 40px; line-height: 1.08; text-wrap: balance">Saúde integral da mulher na segunda metade da vida</span><span style="display: block; margin-top: 20px; font-size: 20px; font-weight: 600">7 de janeiro, 19h</span><span style="display: block">Horário de Brasília, pelo Zoom</span><span style="display: block; margin-top: 14px">Para profissionais que atendem mulheres a partir dos 40 anos.</span></span>
 </a>
+</sc-if>
 </div>
 </section>
-
+</sc-if>
+<sc-if value="{{on.agenda}}">
 <section id="agenda" style="padding: 0 clamp(20px, 5vw, 72px) 120px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 60px; padding-top: 110px; margin-bottom: 40px; border-top: 1px solid #b9c6bb">
 <h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; max-width: 12ch">Próximas datas</h2>
 <div role="group" aria-label="Filtrar a agenda" style="display: flex; flex-wrap: wrap; gap: 10px">
-<button type="button" data-filtro="todos" aria-pressed="true" style="min-height: 46px; padding: 0 20px; border-radius: 3px; border: 1.5px solid #17281f; background: #17281f; color: #edf2ec; font-size: 17px; font-weight: 500; cursor: pointer">Tudo</button>
-<button type="button" data-filtro="montanha" aria-pressed="false" style="min-height: 46px; padding: 0 20px; border-radius: 3px; border: 1.5px solid #17281f; background: transparent; color: #17281f; font-size: 17px; font-weight: 500; cursor: pointer">Na montanha</button>
-<button type="button" data-filtro="online" aria-pressed="false" style="min-height: 46px; padding: 0 20px; border-radius: 3px; border: 1.5px solid #17281f; background: transparent; color: #17281f; font-size: 17px; font-weight: 500; cursor: pointer">Online</button>
-<button type="button" data-filtro="formacao" aria-pressed="false" style="min-height: 46px; padding: 0 20px; border-radius: 3px; border: 1.5px solid #17281f; background: transparent; color: #17281f; font-size: 17px; font-weight: 500; cursor: pointer">Formação</button>
-
+<sc-for list="{{filtros}}" as="q">
+<button type="button" onClick="{{ q.pick }}" aria-pressed="{{q.ativo}}" style="min-height: 46px; padding: 0 20px; border-radius: 3px; border: 1.5px solid #17281f; background: {{q.fundo}}; color: {{q.tinta}}; font-size: 17px; font-weight: 500; cursor: pointer">{{q.nome}}</button>
+</sc-for>
 </div>
 </div>
 <div style="border-top: 1.5px solid #17281f">
-<a href="https://longeva.condorblanco.com/" class="linha" data-tipos="online formacao" data-fim="2027-01-07" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 21px; font-weight: 500; line-height: 1.25">7 de janeiro, 19h</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Saúde integral e desenvolvimento da mulher na segunda metade da vida</span>
-<span>Online</span>
-<span style="font-weight: 600">Gratuito</span>
+<sc-for list="{{agenda}}" as="e">
+<a href="{{e.url}}" class="linha" data-tipos="{{e.tipos}}" data-fim="{{e.fim}}" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
+<span style="font-size: 21px; font-weight: 500; line-height: 1.25">{{e.dia}}</span>
+<span style="font-size: 21px; font-weight: 600; line-height: 1.3">{{e.nome}}</span>
+<span>{{e.onde}}</span>
+<span style="font-weight: 600">{{e.classe}}</span>
 </a>
-<a href="https://condorblanco.com/evento-verao" class="linha" data-tipos="montanha" data-fim="2027-01-18" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 21px; font-weight: 500; line-height: 1.25">11 a 18 de janeiro</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Soma Soul</span>
-<span>Montanha Condor Blanco, Chile</span>
-<span style="font-weight: 600">Retiro</span>
-</a>
-<a href="https://condorblanco.com/evento-verao" class="linha" data-tipos="montanha" data-fim="2027-01-25" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 21px; font-weight: 500; line-height: 1.25">18 a 25 de janeiro</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Surya Week</span>
-<span>Montanha Condor Blanco, Chile</span>
-<span style="font-weight: 600">Retiro</span>
-</a>
-<a href="https://condorblanco.com/visaodofalcao" class="linha" data-tipos="montanha" data-fim="2027-02-03" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 21px; font-weight: 500; line-height: 1.25">25 jan a 3 fev</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Busca de Visão (Visão do Falcão)</span>
-<span>Montanha Condor Blanco, Chile</span>
-<span style="font-weight: 600">Retiro</span>
-</a>
-<a href="https://www.instagram.com/condorblancooficial/" class="linha" data-tipos="montanha" data-fim="2027-02-03" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 21px; font-weight: 500; line-height: 1.25">25 jan a 3 fev</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Tipi da Lua</span>
-<span>Montanha Condor Blanco, Chile</span>
-<span style="font-weight: 600">Retiro</span>
-</a>
-<a href="https://www.instagram.com/condorblancooficial/" class="linha" data-tipos="montanha" data-fim="2027-02-17" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 21px; font-weight: 500; line-height: 1.25">3 a 17 de fevereiro</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Seminário Yaikin</span>
-<span>Montanha Condor Blanco, Chile</span>
-<span style="font-weight: 600">Seminário</span>
-</a>
-<a href="https://pos.condorblanco.com/" class="linha" data-tipos="online formacao" data-fim="2027-02-20" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 21px; font-weight: 500; line-height: 1.25">20 de fevereiro</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Pós-graduação em Psicologia Aplicada e Terapias Integrativas</span>
-<span>Online</span>
-<span style="font-weight: 600">Formação</span>
-</a>
-<a href="https://sintonize.condorblanco.com/" class="linha" data-tipos="online" data-fim="2027-05-15" style="display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 150px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid #b9c6bb">
-<span style="font-size: 21px; font-weight: 500; line-height: 1.25">15 de maio</span>
-<span style="font-size: 21px; font-weight: 600; line-height: 1.3">Sintonize na Paz</span>
-<span>Online</span>
-<span style="font-weight: 600">Gratuito</span>
-</a>
-
+</sc-for>
+<sc-if value="{{semDatas}}">
+<p style="margin: 0; padding: 26px 0; font-size: 19px">Nenhuma data por aqui agora. Escolha outro filtro ou fale com a equipe.</p>
+</sc-if>
 </div>
 </section>
-
+</sc-if>
+<sc-if value="{{on.novidades}}">
+<section id="novidades" style="padding: 110px clamp(20px, 5vw, 72px); background: #dfe7df">
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; margin-bottom: 44px">Novos caminhos</h2>
+<sc-for list="{{novidades}}" as="n">
+<div class="linha" style="display: grid; grid-template-columns: 1fr 1.2fr 190px; gap: 14px 40px; align-items: center; padding: 28px 0; border-top: 1.5px solid #17281f">
+<h3 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 40px; line-height: 1.08; overflow-wrap: anywhere">{{n.nome}}</h3>
+<p style="margin: 0; font-size: 19px; overflow-wrap: anywhere">{{n.texto}}</p>
+<div><sc-if value="{{n.link}}"><a href="{{n.link}}" rel="noopener" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 3px; font-weight: 600; background: #17281f; color: #edf2ec">Conhecer</a></sc-if><sc-if value="{{n.breve}}"><span style="font-weight: 600">Em construção</span></sc-if></div>
+</div>
+</sc-for>
+</section>
+</sc-if>
+<sc-if value="{{on.participe}}">
 <section id="participe" style="padding: 120px clamp(20px, 5vw, 72px); background: #17281f; color: #edf2ec">
 <h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; max-width: 16ch; margin-bottom: 56px">Comece de onde você está</h2>
-<div class="duas" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 44px">
-<a href="https://sintonize.condorblanco.com/" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Sintonize na Paz</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Meditação online e gratuita pela paz. A próxima é em 15 de maio.</span></a>
-<a href="https://condorblanco.com/kainapi" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Kainapi</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Cerimônia da tenda de suor. Novas datas em breve.</span></a>
-<a href="https://chat.whatsapp.com/Gm5ObmMU4ZCFciKecLclm5" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Grupo VIP</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Práticas e aulas online, pelo WhatsApp.</span></a>
-<a href="https://condorblanco.com/newsletter-ptbr" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Newsletter</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Escolha os retiros que interessam e receba as novidades.</span></a>
-<a href="https://youtube.com/CondorBlancoTVoficial" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Condor Blanco TV</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Vídeos e ensinamentos no YouTube.</span></a>
-<a href="https://wa.me/message/KH5TM2JQBVXQI1" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Fale com a equipe</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">Tire dúvidas pelo WhatsApp antes de escolher.</span></a>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px 44px">
+<sc-for list="{{canais}}" as="c">
+<a href="{{c.url}}" style="display: block; padding: 26px 0 30px; border-top: 1px solid rgba(237,242,236,.4)"><span style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 36px; line-height: 1.1">{{c.nome}}</span><span style="display: block; margin-top: 8px; font-size: 18px; color: #ccd8cd; max-width: 32ch">{{c.texto}}</span></a>
+</sc-for>
 </div>
 </section>
-
+</sc-if>
 <footer style="padding: 56px clamp(20px, 5vw, 72px); background: #0f1c15; color: #ccd8cd; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 60px">
 <span style="font-family: 'IM Fell English SC', serif; font-size: 27px; line-height: 1.2; color: #edf2ec">Condor Blanco</span>
 <span style="max-width: 62ch; font-size: 16px">Proposta de design, não é o site oficial. Programas e datas conferidos nas páginas públicas da Condor Blanco em 25 de dezembro de 2026. Paisagens criadas para este projeto.</span>
 </footer>
+<sc-if value="{{painelAberto}}">
+<aside id="painel" class="painel" aria-label="Painel de módulos" style="position: fixed; top: 0; right: 0; bottom: 0; z-index: 20; width: 470px; box-sizing: border-box; overflow-y: auto; padding: 26px 28px 40px; background: #f5f8f4; color: #14201a; box-shadow: -18px 0 50px rgba(8,16,12,.35)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 40px; line-height: 1.1">Módulos</h2>
+<button type="button" onClick="{{ fechar }}" aria-label="Fechar o painel" style="width: 46px; height: 46px; border: 0; background: none; color: inherit; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
 </div>
+<p style="margin: 8px 0 0; font-size: 17px">Clique para ligar ou desligar. A página muda na hora. Nesta demonstração, a escolha vale só neste navegador.</p>
+<sc-for list="{{grupos}}" as="g">
+<h3 style="margin: 30px 0 6px; font-size: 18px; font-weight: 600">{{g.titulo}}</h3>
+<sc-for list="{{g.itens}}" as="i">
+<div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #c3cfc5">
+<button type="button" role="switch" aria-checked="{{i.ligado}}" onClick="{{ i.alternar }}" style="flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 62px; padding: 10px 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer">
+<span style="min-width: 0"><span style="display: block; font-size: 17px; font-weight: 600; overflow-wrap: anywhere">{{i.nome}}</span><span style="display: block; font-size: 15px; line-height: 1.35; color: #45564b; overflow-wrap: anywhere">{{i.texto}}</span></span>
+<span aria-hidden="true" style="flex: none; width: 52px; height: 30px; box-sizing: border-box; padding: 3px; border-radius: 15px; background: {{i.trilho}}"><span style="display: block; width: 24px; height: 24px; border-radius: 12px; background: #fff; transform: translateX({{i.pos}}); transition: transform .18s ease"></span></span>
+</button>
+<sc-if value="{{i.proprio}}"><button type="button" onClick="{{ i.excluir }}" aria-label="{{i.rotuloExcluir}}" style="min-height: 44px; padding: 0 8px; border: 0; background: none; color: #9a3415; font-size: 15px; font-weight: 600; cursor: pointer">Excluir</button></sc-if>
+</div>
+</sc-for>
+</sc-for>
+<form onSubmit="{{ criar }}" style="margin-top: 34px; padding-top: 24px; border-top: 1.5px solid #17281f; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 30px; line-height: 1.1">Criar um módulo</h3>
+<label style="font-size: 16px; font-weight: 600">Nome<input type="text" maxlength="40" value="{{f.nome}}" onChange="{{ f.aoNome }}" placeholder="Ex.: Círculo de tambores" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #5d6f62; border-radius: 3px; background: #fff; color: #14201a; font: 400 17px 'DM Sans', sans-serif; margin-top: 5px"></label>
+<label style="font-size: 16px; font-weight: 600">O que ele oferece<input type="text" maxlength="140" value="{{f.texto}}" onChange="{{ f.aoTexto }}" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #5d6f62; border-radius: 3px; background: #fff; color: #14201a; font: 400 17px 'DM Sans', sans-serif; margin-top: 5px"></label>
+<label style="font-size: 16px; font-weight: 600">Link, se já existir<input type="text" inputmode="url" maxlength="300" value="{{f.link}}" onChange="{{ f.aoLink }}" placeholder="https://" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #5d6f62; border-radius: 3px; background: #fff; color: #14201a; font: 400 17px 'DM Sans', sans-serif; margin-top: 5px"></label>
+<p role="status" style="margin: 0; font-size: 16px; font-weight: 600; color: {{f.corAviso}}">{{f.aviso}}</p>
+<button type="submit" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 3px; font-weight: 600; justify-content: center; border: 0; background: #17281f; color: #edf2ec; font-size: 17px; cursor: pointer">Criar e mostrar na página</button>
+</form>
+<button type="button" onClick="{{ restaurar }}" style="margin-top: 22px; min-height: 44px; padding: 0; border: 0; background: none; color: #17281f; font-size: 16px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer">Voltar ao estado inicial</button>
+</aside>
+</sc-if>
+</div>
+</template>
+<script src="tela.js"></script>
 <script>
-(() => {
-  const luzes = [
-    {
-      "frase": "Volte ao corpo.",
-      "apoio": "Encontros para criar raiz: disciplina, estabilidade e vitalidade no dia a dia.",
-      "ink": "#ffffff",
-      "veus": [
-        1,
-        0,
-        0
-      ]
-    },
-    {
-      "frase": "Escute o que flui.",
-      "apoio": "Encontros para sentir em tribo: serenidade, pertencimento e fluidez.",
-      "ink": "#ffffff",
-      "veus": [
-        1,
-        0,
-        0
-      ]
-    },
-    {
-      "frase": "Abra espaço por dentro.",
-      "apoio": "Encontros para ver mais longe: ensinamento, sabedoria e criatividade.",
-      "ink": "#10262e",
-      "veus": [
-        0,
-        1,
-        0
-      ]
-    },
-    {
-      "frase": "Acenda o que move você.",
-      "apoio": "Encontros ao redor do fogo: meditação, legado e transcendência.",
-      "ink": "#ffffff",
-      "veus": [
-        0,
-        0,
-        1
-      ]
-    }
-  ];
-  const topo = document.querySelector('header');
-  const camadas = [...topo.querySelectorAll('.luz')]; // 4 paisagens, depois 3 véus de contraste
-  const botoes = [...topo.querySelectorAll('[data-luz]')];
-  const escolher = (n) => {
-    const l = luzes[n];
-    topo.style.color = l.ink;
-    topo.querySelector('h1').textContent = l.frase;
-    topo.querySelector('h1 + p').textContent = l.apoio;
-    camadas.forEach((c, i) => { c.style.opacity = i < 4 ? Number(i === n) : l.veus[i - 4]; });
-    botoes.forEach((b, i) => {
-      b.setAttribute('aria-pressed', String(i === n));
-      b.style.opacity = i === n ? 1 : 0.86;
-      b.style.borderTop = (i === n ? 3 : 1) + 'px solid currentColor';
+const AGENDA = [
+  {"mod": "masterclass", "dia": "7 de janeiro, 19h", "nome": "Saúde integral e desenvolvimento da mulher na segunda metade da vida", "onde": "Online", "classe": "Gratuito", "url": "https://longeva.condorblanco.com/", "fim": "2027-01-07", "tipos": "online formacao"},
+  {"mod": "retiros", "dia": "11 a 18 de janeiro", "nome": "Soma Soul", "onde": "Montanha Condor Blanco, Chile", "classe": "Retiro", "url": "https://condorblanco.com/evento-verao", "fim": "2027-01-18", "tipos": "montanha"},
+  {"mod": "retiros", "dia": "18 a 25 de janeiro", "nome": "Surya Week", "onde": "Montanha Condor Blanco, Chile", "classe": "Retiro", "url": "https://condorblanco.com/evento-verao", "fim": "2027-01-25", "tipos": "montanha"},
+  {"mod": "busca", "dia": "25 jan a 3 fev", "nome": "Busca de Visão", "onde": "Montanha Condor Blanco, Chile", "classe": "Rito de passagem", "url": "https://condorblanco.com/visaodofalcao", "fim": "2027-02-03", "tipos": "montanha"},
+  {"mod": "retiros", "dia": "25 jan a 3 fev", "nome": "Tipi da Lua", "onde": "Montanha Condor Blanco, Chile", "classe": "Retiro", "url": "https://www.instagram.com/condorblancooficial/", "fim": "2027-02-03", "tipos": "montanha"},
+  {"mod": "yaikin", "dia": "A partir de 14 fev", "nome": "Seminário Yaikin", "onde": "Montanha Condor Blanco, Chile", "classe": "Seminário", "url": "https://wa.me/message/KH5TM2JQBVXQI1", "fim": "2027-02-14", "tipos": "montanha"},
+  {"mod": "pos", "dia": "20 de fevereiro", "nome": "Pós-graduação em Psicologia Aplicada e Terapias Integrativas", "onde": "Online", "classe": "Formação", "url": "https://pos.condorblanco.com/", "fim": "2027-02-20", "tipos": "online formacao"},
+  {"mod": "sintonize", "dia": "15 de maio", "nome": "Sintonize na Paz", "onde": "Online", "classe": "Gratuito", "url": "https://sintonize.condorblanco.com/", "fim": "2027-05-15", "tipos": "online"}
+];
+class Component extends DCLogic {
+  state = { el: null, filtro: 'todos', pais: 'Brasil', painel: false, mod: {}, novos: [], nome: '', texto: '', link: '', aviso: '', erro: false };
+  componentDidMount() {
+    try { const g = JSON.parse(localStorage.getItem('cb-modulos') || 'null'); if (g) this.setState({ mod: g.mod || {}, novos: g.novos || [] }); } catch (e) {}
+  }
+  guardar(p) {
+    const g = { mod: p.mod ?? this.state.mod, novos: p.novos ?? this.state.novos };
+    try { localStorage.setItem('cb-modulos', JSON.stringify(g)); } catch (e) {}
+    this.setState(p);
+  }
+  criar(e) {
+    e.preventDefault();
+    const nome = this.state.nome.trim(), texto = this.state.texto.trim(), link = this.state.link.trim();
+    if (!nome) return this.setState({ aviso: 'Dê um nome ao módulo.', erro: true });
+    if (link && !/^https:\/\/[^\s]+\.[^\s]+$/i.test(link)) return this.setState({ aviso: 'O link precisa começar com https://', erro: true });
+    this.guardar({ novos: [...this.state.novos, { id: 'novo-' + Date.now(), nome, texto, link }], nome: '', texto: '', link: '', erro: false, aviso: nome + ' já está na página, em Novos caminhos.' });
+  }
+  renderVals() {
+    // Cada módulo: [id, nome, o que mostra, ligado de início]
+    const prontos = [
+      ['escolas', 'Escolas dos 4 elementos', 'Terra, Água, Ar e Fogo', true],
+      ['retiros', 'Retiros de verão', 'Soma Soul, Surya Week e Tipi da Lua', true],
+      ['busca', 'Busca de Visão', 'Produto próprio, separado dos retiros', true],
+      ['yaikin', 'Seminário Yaikin', 'Começa em 14 de fevereiro', true],
+      ['atman', 'Retiro Atman', 'Cabana na Montanha, com sete saídas', true],
+      ['kainapi', 'Kainapi', 'Países e cidades', true],
+      ['pos', 'Pós-graduação', 'Psicologia Aplicada e Terapias Integrativas', true],
+      ['masterclass', 'Masterclass', 'Aula gratuita de 7 de janeiro', true],
+      ['agenda', 'Agenda', 'Próximas datas dos módulos ligados', true],
+      ['sintonize', 'Sintonize na Paz', 'Meditação online e gratuita', true],
+      ['vip', 'Grupo VIP', 'Práticas pelo WhatsApp', true],
+      ['newsletter', 'Newsletter', 'Novidades por email', true],
+      ['tv', 'Condor Blanco TV', 'Canal no YouTube', true],
+      ['equipe', 'Fale com a equipe', 'Atendimento pelo WhatsApp', true]
+    ];
+    const futuros = [
+      ['loja', 'Loja', 'Livros, música e objetos da Condor Blanco num só lugar.', false],
+      ['expedicoes', 'Expedições', 'Viagens a lugares sagrados com a CB Expedition.', false],
+      ['cidades', 'Cidades', 'Uma página para cada cidade, cuidada pela equipe local.', false],
+      ['pagamentos', 'Pagamentos', 'Sinal, parcelas e recibos sem sair do portal.', false]
+    ];
+    const st = this.state, novos = st.novos;
+    const on = {};
+    [...prontos, ...futuros].forEach(([id, , , ini]) => { on[id] = st.mod[id] ?? ini; });
+    novos.forEach((n) => { on[n.id] = st.mod[n.id] ?? true; });
+    const todos = Object.keys(on);
+    const ligados = todos.filter((k) => on[k]).length;
+    const item = (id, nome, texto, proprio) => ({
+      nome, texto, proprio: !!proprio, ligado: String(on[id]), trilho: on[id] ? '#1f6b45' : '#7d8c82', pos: on[id] ? '22px' : '0px',
+      alternar: () => this.guardar({ mod: { ...this.state.mod, [id]: !on[id] } }),
+      rotuloExcluir: 'Excluir ' + nome,
+      excluir: () => this.guardar({ novos: this.state.novos.filter((n) => n.id !== id), aviso: '' })
     });
-  };
-  botoes.forEach((b, i) => b.addEventListener('click', () => escolher(i)));
+    const grupos = [
+      { titulo: 'Prontos na página', itens: prontos.map(([id, n, t]) => item(id, n, t)) },
+      { titulo: 'A desenvolver', itens: futuros.map(([id, n, t]) => item(id, n, t)) }
+    ];
+    if (novos.length) grupos.push({ titulo: 'Criados por você', itens: novos.map((n) => item(n.id, n.nome, n.texto, true)) });
+    const novidades = [
+      ...futuros.filter(([id]) => on[id]).map(([, nome, texto]) => ({ nome, texto, link: '', breve: true })),
+      ...novos.filter((n) => on[n.id]).map((n) => ({ ...n, breve: !n.link }))
+    ];
+    const canais = [
+      { id: 'sintonize', nome: 'Sintonize na Paz', texto: 'Meditação online e gratuita pela paz. A próxima é em 15 de maio.', url: 'https://sintonize.condorblanco.com/' },
+      { id: 'vip', nome: 'Grupo VIP', texto: 'Práticas e aulas online, pelo WhatsApp.', url: 'https://chat.whatsapp.com/Gm5ObmMU4ZCFciKecLclm5' },
+      { id: 'newsletter', nome: 'Newsletter', texto: 'Escolha os retiros que interessam e receba as novidades.', url: 'https://condorblanco.com/newsletter-ptbr' },
+      { id: 'tv', nome: 'Condor Blanco TV', texto: 'Vídeos e ensinamentos no YouTube.', url: 'https://youtube.com/CondorBlancoTVoficial' },
+      { id: 'equipe', nome: 'Fale com a equipe', texto: 'Tire dúvidas pelo WhatsApp antes de escolher.', url: 'https://wa.me/message/KH5TM2JQBVXQI1' }
+    ].filter((c) => on[c.id]);
+    on.jornadas = on.busca || on.yaikin;
+    on.formacao = on.pos || on.masterclass;
+    on.novidades = novidades.length > 0;
+    on.participe = canais.length > 0;
+    const menu = [
+      ['escolas', 'Escolas'], ['agenda', 'Agenda'], ['retiros', 'Retiros', 'montanha'], ['busca', 'Busca de Visão'], ['yaikin', 'Yaikin'], ['atman', 'Atman'],
+      ['kainapi', 'Kainapi'], ['formacao', 'Formação'], ['novidades', 'Novidades'], ['participe', 'Participe']
+    ].filter(([id]) => on[id]).map(([id, nome, alvo]) => ({ nome, href: '#' + (alvo || id) }));
 
-  // Agenda: esconde o que já passou e filtra por tipo
-  const hoje = new Date().toLocaleDateString('sv-SE');
-  const linhas = [...document.querySelectorAll('[data-tipos]')].filter((l) => l.dataset.fim >= hoje || (l.remove(), false));
-  const filtros = [...document.querySelectorAll('[data-filtro]')];
-  filtros.forEach((b) => b.addEventListener('click', () => {
-    filtros.forEach((x) => {
-      const ativo = x === b;
-      x.setAttribute('aria-pressed', String(ativo));
-      x.style.background = ativo ? '#17281f' : 'transparent';
-      x.style.color = ativo ? '#edf2ec' : '#17281f';
-    });
-    const f = b.dataset.filtro;
-    linhas.forEach((l) => { l.style.display = f === 'todos' || l.dataset.tipos.split(' ').includes(f) ? 'grid' : 'none'; });
-  }));
-})();
+    // Kainapi: lugares com edição comprovada; os demais serão publicados pelas equipes de cada país
+    const mapa = {
+      Brasil: [['Florianópolis', 'Temporada de verão'], ['Rio de Janeiro', 'Já recebeu Kainapi'], ['Belo Horizonte', 'Já recebeu Kainapi'], ['Blumenau', 'Já recebeu Kainapi'], ['São José do Rio Preto', 'Já recebeu Kainapi']],
+      Chile: [['Montanha Condor Blanco', 'Kainapi Fest neste verão']],
+      'Colômbia': [], 'Estados Unidos': [], 'França': [], 'México': [], Peru: [], Venezuela: []
+    };
+    const paises = Object.keys(mapa).map((nome) => ({ nome, ativo: String(nome === st.pais), fundo: nome === st.pais ? '#f6cdb8' : 'transparent', tinta: nome === st.pais ? '#2a0d06' : '#ffffff', pick: () => this.setState({ pais: nome }) }));
+    const lugares = mapa[st.pais].length ? mapa[st.pais].map(([nome, nota]) => ({ nome, nota })) : [{ nome: 'Cidades em breve', nota: 'Publicadas pela equipe do país' }];
+
+    const T = 'M2 3h22L13 22z', A = 'M2 21h22L13 2z';
+    const base = [
+      { id: 'terra', nome: 'Terra', tema: 'Prosperidade e corpo', sinal: T + 'M7 13h12', cls: 'luz s1', frase: 'Volte ao corpo.', apoio: 'Encontros para criar raiz: disciplina, estabilidade e vitalidade no dia a dia.' },
+      { id: 'agua', nome: 'Água', tema: 'Felicidade e emoções', sinal: T, cls: 'luz s2', frase: 'Escute o que flui.', apoio: 'Encontros para sentir em tribo: serenidade, pertencimento e fluidez.' },
+      { id: 'ar', nome: 'Ar', tema: 'Consciência e mente', sinal: A + 'M7 11h12', cls: 'luz s3', frase: 'Abra espaço por dentro.', apoio: 'Encontros para ver mais longe: ensinamento, sabedoria e criatividade.' },
+      { id: 'fogo', nome: 'Fogo', tema: 'Liberdade e espírito', sinal: A, cls: 'luz s4', frase: 'Acenda o que move você.', apoio: 'Encontros ao redor do fogo: meditação, legado e transcendência.' }
+    ];
+    const f = st.filtro;
+    const hoje = new Date().toLocaleDateString('sv-SE');
+    const agenda = AGENDA.filter((e) => on[e.mod] && e.fim >= hoje && (f === 'todos' || e.tipos.split(' ').includes(f)));
+    const el = st.el ?? this.props.inicio ?? 'agua';
+    const at = base.find((b) => b.id === el) || base[1];
+    return {
+      on, menu, grupos, novidades, canais, paises, lugares, agenda, ligados, total: todos.length,
+      destino: on.agenda ? '#agenda' : '#escolas', semDatas: agenda.length === 0,
+      painelAberto: st.painel, abrir: () => this.setState({ painel: !this.state.painel }), fechar: () => this.setState({ painel: false }),
+      restaurar: () => this.guardar({ mod: {}, novos: [], aviso: '' }), criar: (e) => this.criar(e),
+      f: { nome: st.nome, texto: st.texto, link: st.link, aviso: st.aviso, corAviso: st.erro ? '#9a3415' : '#1f6b45', aoNome: (e) => this.setState({ nome: e.target.value }), aoTexto: (e) => this.setState({ texto: e.target.value }), aoLink: (e) => this.setState({ link: e.target.value }) },
+      frase: at.frase, apoio: at.apoio,
+      ink: el === 'ar' ? '#10262e' : '#ffffff', escuro: el === 'ar' || el === 'fogo' ? 0 : 1, brasa: el === 'fogo' ? 1 : 0, claro: el === 'ar' ? 1 : 0,
+      luzes: base.map((b) => ({ ...b, on: b.id === el ? 1 : 0, ativo: b.id === el ? 'true' : 'false', peso: b.id === el ? 1 : 0.86, traco: b.id === el ? '3px solid currentColor' : '1px solid currentColor', pick: () => this.setState({ el: b.id }) })),
+      filtros: [['todos', 'Tudo'], ['montanha', 'Na montanha'], ['online', 'Online'], ['formacao', 'Formação']].map(([id, nome]) => ({ nome, ativo: String(f === id), fundo: f === id ? '#17281f' : 'transparent', tinta: f === id ? '#edf2ec' : '#17281f', pick: () => this.setState({ filtro: id }) }))
+    };
+  }
+}
+abrirTela(Component);
 </script>
 </body>
 </html>
