@@ -92,8 +92,8 @@
       "modalidade": "presencial",
       "local": "Montanha Condor Blanco, Chile",
       "inscricao": "a_confirmar",
-      "url": "https://wa.me/message/KH5TM2JQBVXQI1",
-      "fonte": "Informado pelo responsável do projeto em 25/12/2026",
+      "url": "https://www.instagram.com/yaikincb/",
+      "fonte": "Data informada pelo responsável do projeto em 25/12/2026; perfil oficial @yaikincb",
       "a_confirmar": "Data de término."
     },
     {
@@ -219,7 +219,7 @@
       "url": "https://condorblanco.com/kainapi",
       "inscricao": "whatsapp",
       "saidas": [],
-      "a_confirmar": "Datas e lista completa de cidades. O site fala em 72 cidades, mas não as publica.",
+      "a_confirmar": "Datas e outras cidades com Kainapi em 2026: só Florianópolis tem publicação encontrada. Lista de países.",
       "lugares": [
         {
           "pais": "Brasil",
@@ -228,26 +228,6 @@
               "nome": "Florianópolis",
               "fonte": "https://www.instagram.com/condorblancooficial/",
               "ano": 2026
-            },
-            {
-              "nome": "Rio de Janeiro",
-              "fonte": "https://evento.blinket.com.br/kainapi-rio-de-janeiro-primavera2022",
-              "ano": 2022
-            },
-            {
-              "nome": "São José do Rio Preto",
-              "fonte": "https://evento.blinket.com.br/kainapi-sjriopreto-inverno",
-              "ano": 2022
-            },
-            {
-              "nome": "Blumenau",
-              "fonte": "https://discover.events.com/br/santa-catarina/gaspar/e/tempo-livre/kainapi-ca-outono-2019-blumenau-itio-raio-sol-293419265",
-              "ano": 2019
-            },
-            {
-              "nome": "Belo Horizonte",
-              "fonte": "https://www.sympla.com.br/evento/seminario-kainapi-experience-condor-blanco-belo-horizonte/66726",
-              "ano": 2016
             }
           ]
         },
@@ -286,7 +266,8 @@
           "cidades": []
         }
       ],
-      "fonte_paises": "https://yellow.place/es/c%C3%B3ndor-blanco-curarrehue-chile"
+      "fonte_paises": "https://yellow.place/es/c%C3%B3ndor-blanco-curarrehue-chile",
+      "regra": "Cidade só entra se tiver Kainapi na temporada. As demais aparecem por país."
     }
   ],
   "canais": [
