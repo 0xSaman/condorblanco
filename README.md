@@ -6,6 +6,8 @@ Proposta de design para um portal de eventos, retiros e cursos. **Não é o site
 
 Baixe o repositório e abra `design/index.html` no navegador. Não precisa instalar nada.
 
+Na Vercel, `vercel.json` publica a pasta `design/` como raiz do site. Deixe **Root Directory** vazio nas configurações do projeto.
+
 | Arquivo | Tela |
 |---|---|
 | `design/index.html` | Página inicial, montada por módulos. O botão "Módulos", no canto da tela, abre o painel para ligar, desligar e criar |
