@@ -11,9 +11,14 @@ Na Vercel, `vercel.json` publica a pasta `design/` como raiz do site. Deixe **Ro
 | Arquivo | Tela |
 |---|---|
 | `design/index.html` | Página inicial, montada por módulos. O botão "Módulos", no canto da tela, abre o painel para ligar, desligar e criar |
+| `design/kainapi.html`, `retiros`, `soma-soul`, `surya-week`, `tipi-da-lua`, `busca-de-visao`, `yaikin`, `atman`, `pos-graduacao`, `masterclass`, `escolas`, `sintonize`, `newsletter`, `grupo-vip`, `tv`, `equipe`, `verano` | Páginas próprias. Cada uma é um módulo: desligado no painel, a página sai do ar e os links para ela somem |
 | `design/retiro.html` | Página de um retiro, no celular |
 | `design/jornada.html` | Área do aluno, no celular |
 | `design/guia-visual.html` | Cores, letras, cartões e botões |
+
+## Editar
+
+Os textos ficam em `fonte/paginas.cjs` e as telas em `fonte/telas`. Depois de mudar, rode `node fonte/montar.cjs` para gerar a pasta `design/`.
 
 ## Situação
 
@@ -21,7 +26,7 @@ Direção visual em avaliação. Ainda não há aplicação, login, banco de dad
 
 ## Conteúdo
 
-- Programas e datas vêm das páginas públicas da Condor Blanco, conferidas em 25/12/2026. Os botões levam às páginas oficiais.
+- Programas e datas vêm das páginas públicas da Condor Blanco, conferidas em 25/12/2026. Os textos foram reescritos para esta proposta. Inscrições, cadastros e grupos continuam nos canais oficiais.
 - `design/dados/eventos.json` reúne eventos, programas e canais, com a fonte de cada item e o que falta confirmar. As telas ainda não leem esse arquivo: ao mudar um dado, atualize os dois.
 - As escolhas do painel ficam só no navegador de quem usa. `design/tela.js` é o motor que redesenha a página.
 - A aluna e a situação das inscrições são fictícias.
