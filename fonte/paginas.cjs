@@ -41,9 +41,11 @@ const SOBRE = {
 };
 function paginaEvento(e, sobre = []) {
   const novo = !e.pagina, fato = (n, c, val) => `<div data-campo="${c}"${val ? '' : ' hidden'}><dt>${n}</dt><dd data-ev="${c}">${val}</dd></div>`;
+  // Foto de pessoa fica ao lado do título, sem texto por cima
+  const retrato = e.foto === 'suryavan', img = `<img data-ev="foto" src="fotos/${e.foto}.jpg" alt="${retrato ? 'Suryavan Solar, de lenço e pena na mão, conversando na mata' : ''}" style="object-position: ${posDe(e.foto)}">`;
   const dias = e.inicio ? Math.round((new Date(e.fim) - new Date(e.inicio)) / 864e5) + 1 + ' dias' : '';
   return { slug: novo ? 'evento' : pg(e).slice(1), dc: novo ? 'Evento' : e.pagina.replace('.dc.html', ''), mod: e.id, titulo: e.nome, html:
-    `<header class="capa"><img data-ev="foto" src="fotos/${e.foto}.jpg" alt="" style="object-position: ${posDe(e.foto)}"><div><a class="volta" href="@evento-de-verao">Evento de Verão</a><p class="quando" data-ev="quando">${quandoEvento(e)}</p><h1 data-ev="nome" style="overflow-wrap: anywhere">${e.nome}</h1><p class="lead" data-ev="texto">${e.texto}</p>${bots(equipe('Quero conversar com a equipe'))}</div></header>`
+    `<header class="${retrato ? 'dupla' : 'capa'}">${retrato ? '' : img}<div><a class="volta" href="@evento-de-verao">Evento de Verão</a><p class="quando" data-ev="quando">${quandoEvento(e)}</p><h1 data-ev="nome" style="overflow-wrap: anywhere">${e.nome}</h1><p class="lead" data-ev="texto">${e.texto}</p>${bots(equipe('Quero conversar com a equipe'))}</div>${retrato ? `<figure>${img}</figure>` : ''}</header>`
     + `<dl class="fatos">${fato('Quando', 'quando', quandoEvento(e))}<div><dt>Onde</dt><dd>Montanha Condor Blanco, Chile</dd></div>${fato('Duração', 'dias', dias)}${fato('Condução', 'conducao', e.conducao)}${fato('Para quem', 'publico', e.publico)}</dl>`
     + (sobre[0] ? duo(sobre[0][0], p(...sobre[0][1])) : '') + (sobre[1] ? duo(sobre[1][0], lst(sobre[1][1]), 'esc') : '') + (sobre[2] ? duo(sobre[2][0], p(...sobre[2][1]), 'med') : '')
     + `<div data-varias${(e.saidas || []).length > 1 ? '' : ' hidden'}>${duo('Escolha a sua data', '<ul class="lst" data-saidas></ul>')}</div>`

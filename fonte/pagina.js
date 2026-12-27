@@ -49,7 +49,7 @@
     v.dias = v.dias ? v.dias + (v.dias === 1 ? ' dia' : ' dias') : '';
     document.querySelectorAll('[data-ev]').forEach((x) => {
       const c = x.dataset.ev;
-      if (c === 'foto') { const f = FOTOS[ev.foto] || FOTOS.montanha; if (x.getAttribute('src') !== f.url) x.src = f.url; x.style.objectPosition = f.pos; return; }
+      if (c === 'foto') { const f = FOTOS[ev.foto] || FOTOS.montanha; if (x.getAttribute('src') !== f.url) { x.src = f.url; x.alt = ''; } x.style.objectPosition = f.pos; return; }
       x.textContent = v[c] || '';
       const linha = x.closest('[data-campo]') || (c === 'texto' ? x : null);
       if (linha) linha.hidden = !v[c];
