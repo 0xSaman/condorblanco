@@ -95,7 +95,7 @@ body{margin:0;background:#17281f}
 .pe .marca{margin-bottom:14px}.pe p{max-width:66ch}
 [hidden]{display:none!important}
 @media (max-width:1100px){.topo nav{gap:18px;font-size:16px}.topo{gap:14px}.pg .fatos,.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:1100px){.ficha{grid-template-columns:minmax(0,1fr) 300px;gap:32px 40px}.resumo{padding:22px 22px 24px}.dias{columns:1}}
+@media (max-width:1100px){.ficha{grid-template-columns:minmax(0,1fr) 290px;gap:32px 28px}.resumo{padding:22px 22px 24px}.dias{columns:1}}
 @media (max-width:1200px){.abas{gap:6px}.abas button{padding:0 13px;font-size:16px}}
 @media (max-width:1000px){.topo nav,.so-tela{display:none!important}.menu-cel{display:block}}
 @media (max-width:900px){
