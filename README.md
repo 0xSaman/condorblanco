@@ -22,9 +22,9 @@ Os textos ficam em `fonte/paginas.cjs` e as telas em `fonte/telas`. Depois de mu
 
 ### Evento de Verão
 
-É o evento principal, com uma programação diferente a cada ano. No painel "Módulos" dá para criar a temporada, trazer os eventos do ano anterior e adicionar, editar, desligar ou remover cada um. Na demonstração, essas mudanças ficam só no navegador de quem faz.
+É o evento principal, com uma programação diferente a cada ano. No painel "Módulos" dá para criar a temporada, trazer os eventos do ano anterior e adicionar, editar, desligar ou remover cada um. Um evento pode ter várias datas. Na demonstração, essas mudanças ficam só no navegador de quem faz.
 
-Para mudar o que todos veem, edite `fonte/temporada.json`, aumente o número em `"v"` e rode `node fonte/montar.cjs`.
+Para mudar o que todos veem, edite `fonte/temporada.json`, aumente o número em `"v"`, marque os eventos novos com `"desde"` igual a esse número e rode `node fonte/montar.cjs`.
 
 ## Situação
 

@@ -32,7 +32,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:3p
 .metade{flex-basis:100%!important}
 .quatro{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .temporada{grid-template-columns:minmax(0,1fr)!important}
-.temporada>a{grid-row:auto!important;min-height:360px!important}
+.temporada>a{grid-row:auto!important;grid-column:auto!important;min-height:360px!important}
 .noite{background:rgba(20,7,4,.74)!important}
 .duas,.linha{grid-template-columns:minmax(0,1fr)!important}
 .linha{gap:4px!important}
@@ -105,7 +105,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:3p
 <sc-if value="{{temCartoes}}" hint-placeholder-val="{{ true }}">
 <div class="temporada" style="display: grid; grid-template-columns: {{colunas}}; gap: 20px">
 <sc-for list="{{cartoes}}" as="e" hint-placeholder-count="3">
-<a class="cartao" href="{{e.href}}" style="position: relative; grid-row: span {{e.vao}}; min-height: {{e.altura}}; border-radius: 16px; display: flex; align-items: flex-end; color: #fff">
+<a class="cartao" href="{{e.href}}" style="position: relative; grid-row: span {{e.vao}}; grid-column: span {{e.colunas}}; min-height: {{e.altura}}; border-radius: 16px; display: flex; align-items: flex-end; color: #fff">
 <img src="{{e.foto}}" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: {{e.pos}}; display: block; position: absolute; inset: 0">
 <span style="position: relative; flex: 1; min-width: 0; padding: {{e.margem}}; background: linear-gradient(0deg, rgba(12,16,12,.93) 0%, rgba(12,16,12,.68) 55%, rgba(12,16,12,0) 100%)"><span style="display: block; font-size: 19px; font-weight: 500">{{e.quando}}</span><span style="display: block; margin-top: 2px; font-family: 'IM Fell English', serif; font-weight: 400; font-size: {{e.corpo}}; line-height: 1.02; overflow-wrap: anywhere">{{e.nome}}</span><span style="display: block; margin-top: 8px; font-size: 18px; max-width: 38ch">{{e.texto}}</span></span>
 </a>
@@ -117,42 +117,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:3p
 </sc-if>
 </section>
 </sc-if>
-<sc-if value="{{on.jornadas}}" hint-placeholder-val="{{ true }}">
-<section style="background: #17281f; color: #edf2ec; padding: 0 clamp(20px, 5vw, 72px) 96px">
-<div style="display: flex; flex-wrap: wrap; gap: 56px 36px">
-<sc-if value="{{on.busca}}" hint-placeholder-val="{{ true }}">
-<article id="busca" class="metade" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
-<div class="cartao" style="height: 360px; border-radius: 16px"><img src="/_blob/e34fa1d6f3347566958baec0d23c783c" alt="Grupo reunido em uma trilha da mata, ao lado de um tipi" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; display: block"></div>
-<p style="margin: 26px 0 0; font-size: 19px; font-weight: 500">25 de janeiro a 3 de fevereiro</p>
-<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(38px, 4.8vw, 70px); line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; font-size: clamp(38px, 4vw, 58px); margin-top: 4px">Busca de Visão</h2>
-<p style="margin: 14px 0 24px; font-size: 18px; max-width: 54ch; color: #ccd8cd">Um rito de passagem em três momentos: a preparação em grupo, um tempo a sós e em silêncio na natureza, e a volta para integrar o que foi vivido.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: auto"><a href="BuscaDeVisao.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 27px; font-size: 17px; font-weight: 600; background: #edf2ec; color: #17281f">Conhecer a Busca de Visão</a></div>
-</article>
-</sc-if>
 <sc-if value="{{on.yaikin}}" hint-placeholder-val="{{ true }}">
-<article id="yaikin" class="metade" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
-<div class="cartao" style="height: 360px; border-radius: 16px"><img src="/_blob/0b4d642ab2c00d7452aaaab71f8c4d2d" alt="Círculo de pessoas com ponchos andinos sentadas na neve" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></div>
-<p style="margin: 26px 0 0; font-size: 19px; font-weight: 500">A partir de 14 de fevereiro</p>
+<section id="yaikin" style="background: #17281f; color: #edf2ec; padding: 0 clamp(20px, 5vw, 72px) 96px">
+<div class="duas" style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px 56px; align-items: center">
+<div class="cartao" style="height: 420px; border-radius: 16px"><img src="/_blob/0b4d642ab2c00d7452aaaab71f8c4d2d" alt="Círculo de pessoas com ponchos andinos sentadas na neve" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></div>
+<div>
+<p style="margin: 0; font-size: 19px; font-weight: 500">A partir de 14 de fevereiro</p>
 <h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(38px, 4.8vw, 70px); line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; font-size: clamp(38px, 4vw, 58px); margin-top: 4px">Seminário Yaikin</h2>
 <p style="margin: 14px 0 24px; font-size: 18px; max-width: 54ch; color: #ccd8cd">Criado por Suryavan Solar: vida em comunidade, módulos de ensinamento, excursões pela natureza e trabalho comunitário na Montanha.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: auto"><a href="Yaikin.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 27px; font-size: 17px; font-weight: 600; background: #edf2ec; color: #17281f">Conhecer o Yaikin</a><sc-if value="{{on.equipe}}" hint-placeholder-val="{{ true }}"><a href="Equipe.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px">Perguntar à equipe</a></sc-if></div>
-</article>
-</sc-if>
-</div>
-</section>
-</sc-if>
-<sc-if value="{{on.atman}}" hint-placeholder-val="{{ true }}">
-<section id="atman" style="position: relative; background-image: url(/_blob/5487de01dd674122b4415065237e631b); background-size: cover; background-position: 50% 62%; color: #fff">
-<div class="duas" style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px 90px; align-items: end; min-height: 640px; box-sizing: border-box; padding: 90px clamp(20px, 5vw, 72px); background: linear-gradient(180deg, rgba(8,18,8,.1) 0%, rgba(8,18,8,.68) 46%, rgba(8,18,8,.9) 100%)">
-<div>
-<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; max-width: 15ch">Uma cabana e o seu silêncio</h2>
-<p style="margin: 24px 0 0; font-size: 20px; max-width: 40ch">O Retiro Atman é vivido em uma cabana na Montanha, no seu próprio ritmo, com orientação da equipe.</p>
-<p style="margin: 14px 0 0; font-size: 18px; max-width: 44ch">A primeira etapa tem 7 dias de prática e pede 10 na montanha. As seguintes, de 14 dias a 3 meses, se abrem uma depois da outra.</p>
-<a href="Atman.dc.html" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 27px; font-weight: 600; margin-top: 30px; background: #edf2ec; color: #17281f">Conhecer o Retiro Atman</a>
-</div>
-<div>
-<h3 style="margin: 0 0 14px; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 30px; line-height: 1.1">Saídas deste verão</h3>
-<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.3); columns: 2; column-gap: 32px"><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">26 dez a 4 jan</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">2 jan a 11 jan</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">11 jan a 20 jan</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">18 jan a 27 jan</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">25 jan a 3 fev</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">1 fev a 10 fev</li><li style="padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 19px; font-weight: 500">8 fev a 17 fev</li></ul>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px"><a href="Yaikin.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 27px; font-size: 17px; font-weight: 600; background: #edf2ec; color: #17281f">Conhecer o Yaikin</a><sc-if value="{{on.equipe}}" hint-placeholder-val="{{ true }}"><a href="Equipe.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px">Perguntar à equipe</a></sc-if></div>
 </div>
 </div>
 </section>
@@ -331,7 +304,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:3p
 <form id="form-evento" onSubmit="{{ salvarEvento }}" style="margin-top: 12px; padding-top: 18px; border-top: 1.5px solid #17281f; display: flex; flex-direction: column; gap: 14px">
 <h4 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 27px; line-height: 1.1">{{tituloForm}}</h4>
 <label style="font-size: 16px; font-weight: 600">Nome<input id="ev-nome" type="text" maxlength="40" value="{{ev.nome}}" onChange="{{ ev.aoNome }}" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #5d6f62; border-radius: 10px; background: #fff; color: #14201a; font: 400 17px 'DM Sans', sans-serif; margin-top: 5px"></label>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px"><label style="min-width: 0; font-size: 16px; font-weight: 600">Começa<input id="ev-ini" type="date" value="{{ev.inicio}}" onChange="{{ ev.aoInicio }}" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #5d6f62; border-radius: 10px; background: #fff; color: #14201a; font: 400 17px 'DM Sans', sans-serif; margin-top: 5px; padding: 10px"></label><label style="min-width: 0; font-size: 16px; font-weight: 600">Termina<input id="ev-fim" type="date" value="{{ev.fim}}" onChange="{{ ev.aoFim }}" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #5d6f62; border-radius: 10px; background: #fff; color: #14201a; font: 400 17px 'DM Sans', sans-serif; margin-top: 5px; padding: 10px"></label></div>
+<div><sc-for list="{{datas}}" as="d" hint-placeholder-count="1">
+<div style="margin-bottom: 8px"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px"><label style="min-width: 0; font-size: 16px; font-weight: 600">Começa<input id="{{d.idIni}}" type="date" value="{{d.ini}}" onChange="{{ d.aoIni }}" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #5d6f62; border-radius: 10px; background: #fff; color: #14201a; font: 400 17px 'DM Sans', sans-serif; margin-top: 5px; padding: 10px"></label><label style="min-width: 0; font-size: 16px; font-weight: 600">Termina<input id="{{d.idFim}}" type="date" value="{{d.fim}}" onChange="{{ d.aoFim }}" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #5d6f62; border-radius: 10px; background: #fff; color: #14201a; font: 400 17px 'DM Sans', sans-serif; margin-top: 5px; padding: 10px"></label></div>
+<sc-if value="{{d.varias}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ d.tirar }}" aria-label="{{d.rotulo}}" style="min-height: 44px; padding: 0; border: 0; background: none; color: #9a3415; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; cursor: pointer">Remover esta data</button></sc-if></div>
+</sc-for>
+<button type="button" onClick="{{ maisData }}" style="min-height: 44px; padding: 0; border: 0; background: none; color: #14201a; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; cursor: pointer">Adicionar outra data</button></div>
 <label style="font-size: 16px; font-weight: 600">Descrição curta<input id="ev-texto" type="text" maxlength="120" value="{{ev.texto}}" onChange="{{ ev.aoTexto }}" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #5d6f62; border-radius: 10px; background: #fff; color: #14201a; font: 400 17px 'DM Sans', sans-serif; margin-top: 5px"></label>
 <label style="font-size: 16px; font-weight: 600">Quem conduz<input id="ev-conducao" type="text" maxlength="80" value="{{ev.conducao}}" onChange="{{ ev.aoConducao }}" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #5d6f62; border-radius: 10px; background: #fff; color: #14201a; font: 400 17px 'DM Sans', sans-serif; margin-top: 5px"></label>
 <label style="font-size: 16px; font-weight: 600">Para quem<input id="ev-publico" type="text" maxlength="60" value="{{ev.publico}}" onChange="{{ ev.aoPublico }}" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #5d6f62; border-radius: 10px; background: #fff; color: #14201a; font: 400 17px 'DM Sans', sans-serif; margin-top: 5px"></label>
@@ -370,9 +347,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:3p
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7990}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7345}}'>
 /*TEMPORADA*/
-const TEMPORADA = {"v":1,"ativa":"2027","anos":{"2027":[{"id":"soma","nome":"Soma Soul","inicio":"2027-01-11","fim":"2027-01-18","texto":"Retiro somático e sensorial para voltar ao corpo com atenção.","texto_es":"Retiro somático y sensorial, con Sol Deva Nita e invitados.","conducao":"Sol Deva Nita e convidados","publico":"","foto":"maos","pagina":"SomaSoul.dc.html"},{"id":"surya","nome":"Surya Week","inicio":"2027-01-18","fim":"2027-01-25","texto":"A semana iniciática, com imersão nos quatro elementos.","texto_es":"Semana iniciática con Suryavan Solar.","conducao":"Suryavan Solar","publico":"","foto":"acampamento","pagina":"SuryaWeek.dc.html"},{"id":"tipi","nome":"Tipi da Lua","inicio":"2027-01-25","fim":"2027-02-03","texto":"Retiro feminino na Montanha Condor Blanco.","texto_es":"Retiro femenino.","conducao":"","publico":"Mulheres","foto":"tipi","pagina":"TipiDaLua.dc.html"}]}};
+const TEMPORADA = {"v":2,"ativa":"2027","anos":{"2027":[{"id":"soma","nome":"Soma Soul","inicio":"2027-01-11","fim":"2027-01-18","texto":"Retiro somático e sensorial para voltar ao corpo com atenção.","texto_es":"Retiro somático y sensorial, con Sol Deva Nita e invitados.","conducao":"Sol Deva Nita e convidados","publico":"","foto":"maos","pagina":"SomaSoul.dc.html"},{"id":"surya","nome":"Surya Week","inicio":"2027-01-18","fim":"2027-01-25","texto":"A semana iniciática, com imersão nos quatro elementos.","texto_es":"Semana iniciática con Suryavan Solar.","conducao":"Suryavan Solar","publico":"","foto":"acampamento","pagina":"SuryaWeek.dc.html"},{"id":"tipi","nome":"Tipi da Lua","inicio":"2027-01-25","fim":"2027-02-03","texto":"Retiro feminino na Montanha Condor Blanco.","texto_es":"Retiro femenino.","conducao":"","publico":"Mulheres","foto":"tipi","pagina":"TipiDaLua.dc.html"},{"id":"busca","desde":2,"nome":"Busca de Visão","inicio":"2027-01-25","fim":"2027-02-03","texto":"Rito de passagem com um tempo a sós e em silêncio na natureza.","texto_es":"Búsqueda de Visión, un rito de paso, también llamado Visión del Halcón.","conducao":"Suryavan Solar e Sol Deva Nita","publico":"","foto":"trilha","pagina":"BuscaDeVisao.dc.html"},{"id":"atman","desde":2,"nome":"Retiro Atman","inicio":"2026-12-26","fim":"2027-02-17","saidas":[["2026-12-26","2027-01-04"],["2027-01-02","2027-01-11"],["2027-01-11","2027-01-20"],["2027-01-18","2027-01-27"],["2027-01-25","2027-02-03"],["2027-02-01","2027-02-10"],["2027-02-08","2027-02-17"]],"texto":"Uma cabana, silêncio e o seu próprio ritmo.","texto_es":"Cabaña, silencio y ritmo propio.","conducao":"","publico":"","foto":"cabana","pagina":"Atman.dc.html"}]}};
 const FOTOS = {"montanha":{"url":"/_blob/7cf77a24fa152181de5573b65b299bb7","nome":"Montanha ao nascer do sol","pos":"40% 60%"},"maos":{"url":"/_blob/aad851ebd5d6e420a395893add5482c2","nome":"Mãos com uma flor na água","pos":"38% 50%"},"acampamento":{"url":"/_blob/b3b65e275347abc83ab68f6d902b727d","nome":"Acampamento ao anoitecer","pos":"50% 60%"},"tipi":{"url":"/_blob/42ac616682fbc5ade08dcb8d5d939556","nome":"Tipi na mata","pos":"70% 45%"},"trilha":{"url":"/_blob/e34fa1d6f3347566958baec0d23c783c","nome":"Trilha na mata","pos":"50% 75%"},"cabana":{"url":"/_blob/5487de01dd674122b4415065237e631b","nome":"Bosque","pos":"50% 60%"},"rio":{"url":"/_blob/1d04f6a4fc6aacfcfd7e3be0267464e9","nome":"Rio de pedras","pos":"40% 50%"},"roda":{"url":"/_blob/4f4f5ac2b1badf0f91efba714bc2c21b","nome":"Roda de pessoas","pos":"50% 40%"},"condor":{"url":"/_blob/c8c48d8b5a85b0bc5c15c619d84c9737","nome":"Fogueira e condor","pos":"60% 50%"},"inverno":{"url":"/_blob/989c35e16c23154b1a237abff5da6739","nome":"Pico nevado","pos":"50% 40%"}};
 const MESES = { pt: 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' '), es: 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ') };
 // "11 a 18 de janeiro", "25 de janeiro a 3 de fevereiro" ou, no modo curto, "25 jan a 3 fev"
@@ -383,12 +360,25 @@ const quando = (ini, fim, curto, l = 'pt') => {
   if (a[1] === b[1]) return a[2] + ate + b[2] + ' de ' + m(a);
   return curto ? a[2] + ' ' + m(a).slice(0, 3) + ate + b[2] + ' ' + m(b).slice(0, 3) : a[2] + ' de ' + m(a) + ate + b[2] + ' de ' + m(b);
 };
+// Evento com várias saídas: "7 saídas, de 26 de dezembro a 17 de fevereiro"
+const quandoEvento = (e, curto, l = 'pt') => {
+  const n = (e.saidas || []).length;
+  if (n < 2 || curto) return quando(e.inicio, e.fim, curto, l);
+  return n + (l === 'es' ? ' salidas, del ' : ' saídas, de ') + quando(e.inicio, e.fim, 0, l);
+};
+// Quem já mudou a temporada no navegador recebe também os eventos incluídos depois (campo "desde")
+const atualizar = (t) => {
+  if (!t || !t.anos || t.v === TEMPORADA.v) return t || null;
+  const novo = JSON.parse(JSON.stringify(t));
+  Object.entries(TEMPORADA.anos).forEach(([ano, l]) => { if (novo.anos[ano]) l.forEach((e) => { if ((e.desde || 1) > t.v && !novo.anos[ano].some((x) => x.id === e.id)) novo.anos[ano].push(e); }); });
+  novo.v = TEMPORADA.v;
+  return novo;
+};
 const porData = (l) => [...l].sort((x, y) => (x.inicio || '9').localeCompare(y.inicio || '9'));
 /*FIM TEMPORADA*/
 const COM_ID = false; // o site abre a página do evento novo pelo endereço evento?id=...
 const AGENDA = [
   {"mod": "masterclass", "ini": "2027-01-07", "dia": "7 de janeiro, 19h", "nome": "Saúde integral e desenvolvimento da mulher na segunda metade da vida", "onde": "Online", "classe": "Gratuito", "url": "Masterclass.dc.html", "fim": "2027-01-07", "tipos": "online formacao"},
-  {"mod": "busca", "ini": "2027-01-25", "dia": "25 jan a 3 fev", "nome": "Busca de Visão", "onde": "Montanha Condor Blanco, Chile", "classe": "Rito de passagem", "url": "BuscaDeVisao.dc.html", "fim": "2027-02-03", "tipos": "montanha"},
   {"mod": "yaikin", "ini": "2027-02-14", "dia": "A partir de 14 fev", "nome": "Seminário Yaikin", "onde": "Montanha Condor Blanco, Chile", "classe": "Seminário", "url": "Yaikin.dc.html", "fim": "2027-02-14", "tipos": "montanha"},
   {"mod": "pos", "ini": "2027-02-20", "dia": "20 de fevereiro", "nome": "Pós-graduação em Psicologia Aplicada e Terapias Integrativas", "onde": "Online", "classe": "Formação", "url": "PosGraduacao.dc.html", "fim": "2027-02-20", "tipos": "online formacao"},
   {"mod": "sintonize", "ini": "2027-05-15", "dia": "15 de maio", "nome": "Sintonize na Paz", "onde": "Online", "classe": "Gratuito", "url": "Sintonize.dc.html", "fim": "2027-05-15", "tipos": "online"}
@@ -396,7 +386,7 @@ const AGENDA = [
 class Component extends DCLogic {
   state = { filtro: 'todos', menu: false, painel: false, mod: {}, novos: [], nome: '', texto: '', link: '', aviso: '', erro: false, temp: null, ev: null, avisoTemp: '', erroTemp: '', antes: null };
   componentDidMount() {
-    try { const g = JSON.parse(localStorage.getItem('cb-modulos') || 'null'); if (g) this.setState({ mod: g.mod || {}, novos: g.novos || [], temp: g.temp && g.temp.v === TEMPORADA.v ? g.temp : null }); } catch (e) {}
+    try { const g = JSON.parse(localStorage.getItem('cb-modulos') || 'null'); if (g) this.setState({ mod: g.mod || {}, novos: g.novos || [], temp: atualizar(g.temp) }); } catch (e) {}
   }
   guardar(p) {
     const g = { mod: p.mod ?? this.state.mod, novos: p.novos ?? this.state.novos, temp: p.temp !== undefined ? p.temp : this.state.temp };
@@ -410,16 +400,20 @@ class Component extends DCLogic {
     this.guardar({ temp, antes, avisoTemp: aviso, erroTemp: '', ev: null });
   }
   abrirForm(ev) {
-    this.setState({ ev: { nome: '', inicio: '', fim: '', texto: '', conducao: '', publico: '', foto: 'montanha', ...ev }, avisoTemp: '', erroTemp: '', antes: null });
+    const datas = ev.saidas && ev.saidas.length ? ev.saidas.map(([i, f]) => ({ i, f })) : [{ i: ev.inicio || '', f: ev.fim || '' }];
+    this.setState({ ev: { nome: '', texto: '', conducao: '', publico: '', foto: 'montanha', ...ev, datas }, avisoTemp: '', erroTemp: '', antes: null });
     setTimeout(() => { const c = document.getElementById('ev-nome'); if (c) { c.focus({ preventScroll: true }); c.scrollIntoView({ block: 'center' }); } }, 60);
   }
   salvarEvento(e) {
     e.preventDefault();
     const v = this.state.ev, nome = v.nome.trim();
     if (!nome) return this.setState({ erroTemp: 'Dê um nome ao evento.' });
-    if (v.fim && !v.inicio) return this.setState({ erroTemp: 'Informe quando começa.' });
-    if (v.fim && v.fim < v.inicio) return this.setState({ erroTemp: 'O fim precisa ser depois do começo.' });
-    const novo = { ...v, nome, texto: v.texto.trim(), conducao: v.conducao.trim(), publico: v.publico.trim(), fim: v.fim || v.inicio, id: v.id || 'ev-' + Date.now() };
+    const datas = v.datas.filter((d) => d.i || d.f).map((d) => ({ i: d.i, f: d.f || d.i })).sort((a, b) => a.i.localeCompare(b.i));
+    if (datas.some((d) => !d.i)) return this.setState({ erroTemp: 'Informe quando começa.' });
+    if (datas.some((d) => d.f < d.i)) return this.setState({ erroTemp: 'O fim precisa ser depois do começo.' });
+    const novo = { ...v, nome, texto: v.texto.trim(), conducao: v.conducao.trim(), publico: v.publico.trim(), id: v.id || 'ev-' + Date.now(), inicio: datas.length ? datas[0].i : '', fim: datas.map((d) => d.f).sort().pop() || '' };
+    delete novo.datas; delete novo.saidas;
+    if (datas.length > 1) novo.saidas = datas.map((d) => [d.i, d.f]);
     this.mudarTemp((t) => { const l = t.anos[t.ativa], i = l.findIndex((x) => x.id === novo.id); if (i < 0) l.push(novo); else l[i] = novo; }, v.id ? nome + ' foi atualizado.' : nome + ' entrou na temporada.');
   }
   criar(e) {
@@ -435,9 +429,7 @@ class Component extends DCLogic {
       ['escolas', 'Escolas dos 4 elementos', 'Terra, Água, Ar e Fogo', true, 'Escolas.dc.html'],
       ['verao', 'Evento de Verão', 'A seção, a página e os eventos da temporada', true, 'EventoDeVerao.dc.html'],
       ['espanhol', 'Página em espanhol', 'O Evento de Verão em espanhol', true, 'Verano.dc.html', 'verao'],
-      ['busca', 'Busca de Visão', 'Produto próprio, separado do Evento de Verão', true, 'BuscaDeVisao.dc.html'],
       ['yaikin', 'Seminário Yaikin', 'Começa em 14 de fevereiro', true, 'Yaikin.dc.html'],
-      ['atman', 'Retiro Atman', 'Cabana na Montanha, com sete saídas', true, 'Atman.dc.html'],
       ['kainapi', 'Kainapi', 'Cerimônia e lugares desta temporada', true, 'Kainapi.dc.html'],
       ['paises', 'Países', 'Onde a Condor Blanco está', true],
       ['pos', 'Pós-graduação', 'Psicologia Aplicada e Terapias Integrativas', true, 'PosGraduacao.dc.html'],
@@ -489,14 +481,14 @@ class Component extends DCLogic {
       { id: 'tv', nome: 'Condor Blanco TV', texto: 'Vídeos e ensinamentos no YouTube.', url: 'TV.dc.html' },
       { id: 'equipe', nome: 'Fale com a equipe', texto: 'Tire dúvidas pelo WhatsApp antes de escolher.', url: 'Equipe.dc.html' }
     ].filter((c) => on[c.id]);
-    on.jornadas = on.busca || on.yaikin;
     const vivos = evs.filter((e) => on[e.id]), qt = vivos.length;
     const cartoes = vivos.map((e, i) => {
+      const larga = qt > 3 && i < [0, 4, 2][qt % 3]; // as primeiras linhas têm 2 cartões quando a conta de 3 em 3 não fecha
       const f = FOTOS[e.foto] || FOTOS.montanha, grande = i === 0 && (qt === 1 || qt === 3);
-      return { nome: e.nome, texto: e.texto, quando: quando(e.inicio, e.fim), href: paginaDe(e), foto: f.url, pos: f.pos, vao: qt === 3 && i === 0 ? 2 : 1, altura: qt === 3 ? (i === 0 ? '620px' : '300px') : qt < 3 ? '460px' : '380px', margem: grande ? '150px 34px 34px' : '110px 26px 24px', corpo: grande ? 'clamp(50px, 5.4vw, 80px)' : '38px' };
+      return { nome: e.nome, texto: e.texto, quando: quandoEvento(e), href: paginaDe(e), foto: f.url, pos: f.pos, colunas: qt < 4 ? 1 : larga ? 3 : 2, vao: qt === 3 && i === 0 ? 2 : 1, altura: qt === 3 ? (i === 0 ? '620px' : '300px') : qt < 3 ? '460px' : '380px', margem: grande ? '150px 34px 34px' : '110px 26px 24px', corpo: grande ? 'clamp(50px, 5.4vw, 80px)' : '38px' };
     });
     const eventos = evs.map((e) => ({
-      ...item(e.id, e.nome, quando(e.inicio, e.fim), false, paginaDe(e)), rotuloEditar: 'Editar ' + e.nome, rotuloRemover: 'Remover ' + e.nome + ' da temporada',
+      ...item(e.id, e.nome, quandoEvento(e), false, paginaDe(e)), rotuloEditar: 'Editar ' + e.nome, rotuloRemover: 'Remover ' + e.nome + ' da temporada',
       editar: () => this.abrirForm(e),
       remover: () => this.mudarTemp((t) => { t.anos[t.ativa] = t.anos[t.ativa].filter((x) => x.id !== e.id); }, e.nome + ' saiu da temporada.')
     }));
@@ -507,16 +499,16 @@ class Component extends DCLogic {
     on.participe = canais.length > 0;
     const secoes = [
       ['verao', 'Evento de Verão', 'montanha'], ['agenda', 'Agenda'], ['escolas', 'Escolas'], ['formacao', 'Cursos'], ['paises', 'Países'],
-      ['busca', 'Busca de Visão'], ['yaikin', 'Seminário Yaikin'], ['atman', 'Retiro Atman'], ['kainapi', 'Kainapi'], ['participe', 'Participe'], ['novidades', 'Novos caminhos']
+      ['yaikin', 'Seminário Yaikin'], ['kainapi', 'Kainapi'], ['participe', 'Participe'], ['novidades', 'Novos caminhos']
     ].map(([id, nome, alvo], i) => ({ id, nome, href: '#' + (alvo || id), principal: i < 5 })).filter((x) => on[x.id]);
     const atalhos = [
       ['verao', 'Passar uns dias na montanha', 'Evento de Verão ' + ano, 'montanha', '/_blob/aad851ebd5d6e420a395893add5482c2', '40% 50%'],
-      ['busca', 'Viver um rito de passagem', 'Busca de Visão', 'busca', '/_blob/e34fa1d6f3347566958baec0d23c783c', '50% 90%'],
+      ['busca', 'Viver um rito de passagem', 'Busca de Visão', 'BuscaDeVisao.dc.html', '/_blob/e34fa1d6f3347566958baec0d23c783c', '50% 90%'],
       ['yaikin', 'Aprender em comunidade', 'Seminário Yaikin', 'yaikin', '/_blob/0b4d642ab2c00d7452aaaab71f8c4d2d', '20% 60%'],
-      ['atman', 'Ficar em silêncio', 'Retiro Atman, em uma cabana', 'atman', '/_blob/5487de01dd674122b4415065237e631b', '50% 60%'],
+      ['atman', 'Ficar em silêncio', 'Retiro Atman, em uma cabana', 'Atman.dc.html', '/_blob/5487de01dd674122b4415065237e631b', '50% 60%'],
       ['formacao', 'Estudar e se formar', 'Pós-graduação e masterclass', 'formacao', '/_blob/989c35e16c23154b1a237abff5da6739', '50% 30%'],
       ['participe', 'Praticar de casa', 'Encontros online e gratuitos', 'participe', '/_blob/4f4f5ac2b1badf0f91efba714bc2c21b', '50% 40%']
-    ].filter(([id]) => on[id]).map(([, nome, texto, alvo, foto, pos]) => ({ nome, texto, href: '#' + alvo, foto, pos }));
+    ].filter(([id]) => on[id]).map(([, nome, texto, alvo, foto, pos]) => ({ nome, texto, href: alvo.includes('.') ? alvo : '#' + alvo, foto, pos }));
     on.procura = atalhos.length > 0;
 
     // Cidade só aparece se tiver Kainapi nesta temporada. As equipes de cada país vão publicar as próximas.
@@ -531,18 +523,23 @@ class Component extends DCLogic {
 
     const f = st.filtro;
     const hoje = new Date().toLocaleDateString('sv-SE');
-    const daTemporada = evs.filter((e) => e.inicio).map((e) => ({ mod: e.id, ini: e.inicio, dia: quando(e.inicio, e.fim, true), nome: e.nome, onde: 'Montanha Condor Blanco, Chile', classe: 'Evento de Verão', url: paginaDe(e), fim: e.fim, tipos: 'montanha' }));
+    const daTemporada = evs.filter((e) => e.inicio).map((e) => ({ mod: e.id, ini: e.inicio, dia: quando(e.inicio, e.fim, true), nome: e.nome + ((e.saidas || []).length > 1 ? ', ' + e.saidas.length + ' saídas' : ''), onde: 'Montanha Condor Blanco, Chile', classe: 'Evento de Verão', url: paginaDe(e), fim: e.fim, tipos: 'montanha' }));
     const agenda = [...AGENDA, ...daTemporada].sort((x, y) => x.ini.localeCompare(y.ini)).filter((e) => on[e.mod] && e.fim >= hoje && (f === 'todos' || e.tipos.split(' ').includes(f)));
     return {
-      colunas: ['1fr', '1fr', 'repeat(2, minmax(0, 1fr))', '1.45fr 1fr', 'repeat(2, minmax(0, 1fr))'][qt] || 'repeat(3, minmax(0, 1fr))',
+      colunas: ['1fr', '1fr', 'repeat(2, minmax(0, 1fr))', '1.45fr 1fr'][qt] || 'repeat(6, minmax(0, 1fr))',
       ano, cartoes, temCartoes: qt > 0, semCartoes: qt === 0, eventos, proximoAno, anoAnterior: anterior || '', podeCopiar: !evs.length && !!anterior,
       anos: lista.map((a) => ({ ano: a, ativo: String(a === ano), fundo: a === ano ? '#17281f' : 'transparent', tinta: a === ano ? '#edf2ec' : '#14201a', pick: () => this.mudarTemp((t) => { t.ativa = a; }, 'A página mostra a temporada ' + a + '.') })),
       novoAno: () => this.mudarTemp((t) => { t.anos[proximoAno] = []; t.ativa = proximoAno; }, 'Temporada ' + proximoAno + ' criada.'),
-      copiarAno: () => this.mudarTemp((t) => { t.anos[ano] = t.anos[anterior].map((e) => ({ ...e, inicio: '', fim: '' })); }, 'Eventos de ' + anterior + ' copiados. Agora ajuste as datas.'),
+      copiarAno: () => this.mudarTemp((t) => { t.anos[ano] = t.anos[anterior].map(({ saidas, ...e }) => ({ ...e, inicio: '', fim: '' })); }, 'Eventos de ' + anterior + ' copiados. Agora ajuste as datas.'),
       avisoTemp: st.avisoTemp, erroTemp: st.erroTemp, temDesfazer: !!st.antes, desfazer: () => this.guardar({ temp: this.state.antes, antes: null, avisoTemp: 'Pronto, voltou como estava.' }),
       formAberto: !!st.ev, formFechado: !st.ev, abrirForm: () => this.abrirForm({}), fecharForm: () => this.setState({ ev: null, erroTemp: '' }), salvarEvento: (e) => this.salvarEvento(e),
       tituloForm: v.id ? 'Editar evento' : 'Novo evento', rotuloSalvar: v.id ? 'Salvar' : 'Adicionar à temporada',
-      ev: { nome: v.nome || '', inicio: v.inicio || '', fim: v.fim || '', texto: v.texto || '', conducao: v.conducao || '', publico: v.publico || '', aoNome: campo('nome'), aoInicio: campo('inicio'), aoFim: campo('fim'), aoTexto: campo('texto'), aoConducao: campo('conducao'), aoPublico: campo('publico') },
+      ev: { nome: v.nome || '', texto: v.texto || '', conducao: v.conducao || '', publico: v.publico || '', aoNome: campo('nome'), aoTexto: campo('texto'), aoConducao: campo('conducao'), aoPublico: campo('publico') },
+      datas: (v.datas || []).map((d, n, l) => {
+        const por = (k) => (e) => { const x = e.target.value; this.setState({ ev: { ...this.state.ev, datas: this.state.ev.datas.map((y, m) => (m === n ? { ...y, [k]: x } : y)) }, erroTemp: '' }); };
+        return { ini: d.i, fim: d.f, idIni: 'ev-ini-' + n, idFim: 'ev-fim-' + n, varias: l.length > 1, rotulo: 'Remover a data ' + (n + 1), aoIni: por('i'), aoFim: por('f'), tirar: () => this.setState({ ev: { ...this.state.ev, datas: this.state.ev.datas.filter((y, m) => m !== n) } }) };
+      }),
+      maisData: () => this.setState({ ev: { ...this.state.ev, datas: [...this.state.ev.datas, { i: '', f: '' }] } }),
       fotos: Object.entries(FOTOS).map(([k, f]) => ({ nome: f.nome, url: f.url, ativa: String(v.foto === k), anel: v.foto === k ? '0 0 0 3px #f5f8f4, 0 0 0 6px #17281f' : 'none', pick: () => this.setState({ ev: { ...this.state.ev, foto: k } }) })),
       on, atalhos, menu: secoes.filter((x) => x.principal), menuTodo: secoes, grupos, novidades, canais, paises, lugares, agenda, ligados, total: todos.length,
       menuVisivel: st.menu, menuAberto: String(st.menu), abrirMenu: () => this.setState({ menu: !this.state.menu }), fecharMenu: () => this.setState({ menu: false }),

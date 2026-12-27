@@ -3,7 +3,7 @@
 (() => {
   let g = {};
   try { g = JSON.parse(localStorage.getItem('cb-modulos') || 'null') || {}; } catch (e) {}
-  const mod = g.mod || {}, temp = g.temp && g.temp.v === TEMPORADA.v ? g.temp : TEMPORADA;
+  const mod = g.mod || {}, temp = atualizar(g.temp) || TEMPORADA;
   const evs = porData(temp.anos[temp.ativa] || []), achar = (id) => evs.find((e) => e.id === id);
   const base = new Set(Object.values(TEMPORADA.anos).flat().map((e) => e.id)), pai = { espanhol: 'verao' };
   const ligado = (id) => {
@@ -17,7 +17,7 @@
   const cartao = (e) => {
     const f = FOTOS[e.foto] || FOTOS.montanha, a = novo('a', 'cart'), q = novo('span', 'f'), t = novo('span', 't'), img = novo('img');
     a.href = enderecoDe(e); q.style.display = 'block'; img.src = f.url; img.alt = ''; img.style.objectPosition = f.pos; q.append(img);
-    t.append(novo('span', 'n', e.nome), novo('span', 'd', quando(e.inicio, e.fim))); t.firstChild.style.overflowWrap = 'anywhere';
+    t.append(novo('span', 'n', e.nome), novo('span', 'd', quandoEvento(e))); t.firstChild.style.overflowWrap = 'anywhere';
     a.append(q, t); return a;
   };
   const pg = document.querySelector('main');
@@ -29,7 +29,7 @@
     const tipo = x.dataset.temporada, l = tipo === 'outros' ? vivos.filter((e) => e.id !== id).slice(0, 3) : vivos;
     if (tipo === 'es') x.replaceChildren(...l.map((e) => {
       const li = novo('li'), b = novo('b'), a = novo('a', '', e.nome); a.href = enderecoDe(e); b.append(a);
-      li.append(b, novo('span', '', quando(e.inicio, e.fim, false, 'es') + '. ' + (e.texto_es || ''))); return li;
+      li.append(b, novo('span', '', quandoEvento(e, false, 'es') + '. ' + (e.texto_es || ''))); return li;
     }));
     else x.replaceChildren(...l.map(cartao));
     if (!l.length && tipo === 'outros') x.closest('section').hidden = true;
@@ -42,7 +42,9 @@
   });
 
   if (ev) {
-    const v = { ...ev, quando: quando(ev.inicio, ev.fim), dias: ev.inicio ? Math.round((new Date(ev.fim) - new Date(ev.inicio)) / 864e5) + 1 : 0 };
+    const saidas = ev.saidas || (ev.inicio ? [[ev.inicio, ev.fim]] : []), [d1, d2] = saidas[0] || [];
+    const v = { ...ev, quando: quandoEvento(ev), dias: d1 ? Math.round((new Date(d2) - new Date(d1)) / 864e5) + 1 : 0 };
+    if (new Set(saidas.map(([a, b]) => new Date(b) - new Date(a))).size > 1) v.dias = 0; // saídas com durações diferentes
     v.dias = v.dias ? v.dias + (v.dias === 1 ? ' dia' : ' dias') : '';
     document.querySelectorAll('[data-ev]').forEach((x) => {
       const c = x.dataset.ev;
@@ -51,6 +53,11 @@
       const linha = x.closest('[data-campo]') || (c === 'texto' ? x : null);
       if (linha) linha.hidden = !v[c];
     });
+    document.querySelectorAll('[data-saidas]').forEach((u) => {
+      u.replaceChildren(...saidas.map(([a, b]) => { const li = novo('li'); li.dataset.fim = b; li.append(novo('b', '', quando(a, b))); return li; }));
+      if (!saidas.length) u.append(novo('li', '', 'Datas em breve'));
+    });
+    document.querySelectorAll('[data-varias]').forEach((x) => { x.hidden = saidas.length < 2; });
     document.title = ev.nome + ' | Proposta Condor Blanco';
   }
   if (ehEvento ? !ev || !ligado(id) : !ligado(id)) {
