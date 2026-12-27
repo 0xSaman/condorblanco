@@ -95,6 +95,7 @@ body{margin:0;background:#17281f}
 [hidden]{display:none!important}
 @media (max-width:1100px){.topo nav{gap:18px;font-size:16px}.topo{gap:14px}.pg .fatos,.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1100px){.ficha{grid-template-columns:minmax(0,1fr) 300px;gap:32px 40px}.resumo{padding:22px 22px 24px}.dias{columns:1}}
+@media (max-width:1200px){.abas{gap:6px}.abas button{padding:0 13px;font-size:16px}}
 @media (max-width:1000px){.topo nav,.so-tela{display:none!important}.menu-cel{display:block}}
 @media (max-width:900px){
 .ficha{grid-template-columns:minmax(0,1fr);padding-top:20px;padding-bottom:56px}.resumo,.conteudo{grid-column:1;grid-row:auto;position:static}.conteudo{min-height:0}
@@ -105,5 +106,5 @@ body{margin:0;background:#17281f}
 .sec{padding-top:60px;padding-bottom:60px}.larga{height:280px}.escola .f{min-height:300px}.escola .t{padding-top:36px;padding-bottom:56px}
 .passos li{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:620px){.blocos:not(.par){grid-template-columns:minmax(0,1fr)}.blocos.par{gap:10px}.blocos.par li{padding:14px 16px}.abas{gap:7px}.abas button{padding:0 13px;font-size:16px}.etapas{grid-template-columns:minmax(0,1fr);gap:20px}.etapas li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 16px}.etapas li::before{grid-row:1/3;margin:0}.topo .logo{height:42px!important}.casa{gap:10px}.topo{gap:12px}.lst{columns:1}.quatro{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.blocos:not(.par){grid-template-columns:minmax(0,1fr)}.blocos.par{gap:10px}.blocos.par li{padding:14px 16px}.abas button{padding:0 11px}.etapas{grid-template-columns:minmax(0,1fr);gap:20px}.etapas li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 16px}.etapas li::before{grid-row:1/3;margin:0}.topo .logo{height:42px!important}.casa{gap:10px}.topo{gap:12px}.lst{columns:1}.quatro{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.aba{animation:none}html{scroll-behavior:auto}.cart img{transition:none}.cart:hover img{transform:none}}
