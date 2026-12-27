@@ -18,6 +18,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:3p
 .cartao img{transition:transform .9s ease}.cartao:hover img{transform:scale(1.045)}
 .atalho{transition:background .2s ease}.atalho:hover{background:#fff!important;text-decoration:none}
 .so-cel{display:none!important}
+.selo-verao{transform:rotate(-8deg);transition:transform .35s ease;animation:selo-chega .8s cubic-bezier(.2,.8,.3,1.15) .25s backwards}
+.selo-verao:hover{transform:rotate(-3deg) scale(1.05);text-decoration:none}
+.selo-raios{animation:selo-gira 90s linear infinite}
+@keyframes selo-chega{from{opacity:0;transform:rotate(-40deg) scale(.55)}}
+@keyframes selo-gira{to{transform:rotate(360deg)}}
 @media (max-width:1100px){
 .tres{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .menu{gap:18px!important;font-size:16px!important}.topo{gap:14px!important}
@@ -37,14 +42,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:3p
 .duas,.linha{grid-template-columns:minmax(0,1fr)!important}
 .linha{gap:4px!important}
 .capa{min-height:620px!important}
-.capa-foto{object-position:62% 50%!important;height:100%!important}
+.capa-foto{object-position:65% 50%!important;height:128%!important}
+.selo-verao{top:24px!important;right:16px!important;width:168px!important}.selo-nome{font-size:40px!important}.selo-ano{font-size:31px!important;margin-top:5px!important}
 .escola{min-height:340px!important}
 }
 @media (max-width:620px){
 .casa .logo{height:42px!important}.casa{gap:10px!important}.topo{gap:12px!important}
 .tres{grid-template-columns:minmax(0,1fr)!important}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cartao img{transition:none}.cartao:hover img{transform:none}}
+@media (prefers-reduced-motion:reduce){.selo-verao,.selo-raios{animation:none}html{scroll-behavior:auto}.cartao img{transition:none}.cartao:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -74,7 +80,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #f0b45a;outline-offset:3p
 </div></div>
 </sc-if>
 <header id="topo" class="capa" style="position: relative; min-height: 760px; overflow: hidden; display: flex; align-items: flex-end; background: #17281f; color: #fff">
-<img class="capa-foto" src="fotos/montanha.jpg" alt="Sol nascendo sobre a Montanha Condor Blanco, com neve no pico e a mata verde ao redor" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 120%; object-fit: cover; object-position: 22% 50%">
+<img class="capa-foto" src="fotos/montanha-2027.jpg" alt="Sol nascendo sobre a Montanha Condor Blanco, com neve no pico e a mata verde ao redor" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 120%; object-fit: cover; object-position: 30% 50%">
+<sc-if value="{{on.verao}}">
+<a class="selo-verao" href="evento-de-verao.html" aria-label="Verão {{ano}}: conhecer o Evento de Verão" style="position: absolute; z-index: 1; top: 64px; right: clamp(20px, 5vw, 72px); width: clamp(210px, 19vw, 280px); aspect-ratio: 1; display: grid; place-items: center; color: #fff; filter: drop-shadow(0 10px 22px rgba(20,7,4,.38))">
+<svg class="selo-raios" viewBox="0 0 200 200" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"><path d="M100.0 1.0L110.2 22.7L123.6 12.1L129.8 27.9L149.5 14.3L147.5 38.1L164.3 35.7L161.9 52.5L185.7 50.5L172.1 70.2L187.9 76.4L177.3 89.8L199.0 100.0L177.3 110.2L187.9 123.6L172.1 129.8L185.7 149.5L161.9 147.5L164.3 164.3L147.5 161.9L149.5 185.7L129.8 172.1L123.6 187.9L110.2 177.3L100.0 199.0L89.8 177.3L76.4 187.9L70.2 172.1L50.5 185.7L52.5 161.9L35.7 164.3L38.1 147.5L14.3 149.5L27.9 129.8L12.1 123.6L22.7 110.2L1.0 100.0L22.7 89.8L12.1 76.4L27.9 70.2L14.3 50.5L38.1 52.5L35.7 35.7L52.5 38.1L50.5 14.3L70.2 27.9L76.4 12.1L89.8 22.7Z" fill="#f0b45a"></path></svg>
+<svg viewBox="0 0 200 200" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"><circle cx="100" cy="100" r="74" fill="#9a3415"></circle><circle cx="100" cy="100" r="68" fill="none" stroke="#f0b45a" stroke-width="1.5"></circle></svg>
+<span class="selo-texto" style="position: relative; display: block; text-align: center; line-height: 1"><span class="selo-nome" style="display: block; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(50px, 4.6vw, 67px); line-height: .9">Verão</span><span class="selo-ano" style="display: block; margin-top: 8px; font-size: clamp(38px, 3.5vw, 51px); font-weight: 600; letter-spacing: .01em; color: #ffd793">{{ano}}</span></span>
+</a>
+</sc-if>
 <div style="position: relative; flex: 1; padding: 260px clamp(20px, 5vw, 72px) 64px; background: linear-gradient(0deg, rgba(9,20,16,.88) 0%, rgba(9,20,16,.56) 42%, rgba(9,20,16,0) 78%)">
 <h1 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(50px, 7.6vw, 112px); line-height: .98; letter-spacing: -.02em; text-wrap: balance">A montanha recebe você</h1>
 <p style="margin: 18px 0 0; font-size: 21px; line-height: 1.5; max-width: 50ch">Retiros, cerimônias e cursos da Condor Blanco: nos Andes chilenos, online e em vários países.</p>
