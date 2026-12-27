@@ -16,7 +16,7 @@ const V = {
   master: ['@masterclass', 'rio', 'Masterclass', '7 de janeiro, 19h, gratuita'],
   escolas: ['@escolas', 'pico', 'Quatro elementos', 'Terra, Água, Ar e Fogo'],
   paz: ['@sintonize', 'montanha', 'Sintonize na Paz', '15 de maio, online e gratuito'],
-  news: ['@newsletter', 'trilha', 'Newsletter', 'Novidades por email'],
+  news: ['@newsletter', 'mata', 'Newsletter', 'Novidades por email'],
   vip: ['@grupo-vip', 'roda', 'Grupo VIP', 'Práticas pelo WhatsApp'],
   tv: ['@tv', 'condor', 'Condor Blanco TV', 'Vídeos no YouTube', '50% 60%']
 };
@@ -128,7 +128,7 @@ paginaEvento({ id: 'evento', nome: 'Novo evento', inicio: '', fim: '', texto: 'A
 
 { slug: 'escolas', dc: 'Escolas', mod: 'escolas', titulo: 'Os quatro elementos', html:
   capa({ f: 'pico', alt: 'Pico da montanha com neve e mata em tons de terra', pos: '50% 35%', h1: 'Os quatro elementos', lead: 'Terra, Água, Ar e Fogo. Cada um cuida de uma parte da vida e aponta um jeito de começar.' })
-  + [['terra', 'tipi', 'Terra', 'Prosperidade e corpo', 'Disciplina, estabilidade, vitalidade e persistência.', 'Cuide do corpo, da comida, da saúde, do trabalho e do dinheiro.', 'Os resultados vêm com menos esforço, e você sente saúde e energia.', 'background: #7c4f22; color: #fff', 'Tipi entre folhas de outono', '70% 50%'],
+  + [['terra', 'tipi-outono', 'Terra', 'Prosperidade e corpo', 'Disciplina, estabilidade, vitalidade e persistência.', 'Cuide do corpo, da comida, da saúde, do trabalho e do dinheiro.', 'Os resultados vêm com menos esforço, e você sente saúde e energia.', 'background: #7c4f22; color: #fff', 'Tipi entre folhas de outono', '70% 50%'],
      ['agua', 'rio', 'Água', 'Felicidade e emoções', 'Tribo, serenidade, fluidez, pertencimento e satisfação.', 'Pratique aceitação, entrega, companheirismo e compaixão.', 'Você reconhece o que sente, e as relações em casa e no trabalho ficam mais leves.', 'background: #175c69; color: #fff', 'Rio de pedras na mata', '40% 50%'],
      ['ar', 'inverno', 'Ar', 'Consciência e mente', 'Ensinamento, flexibilidade, sabedoria e criatividade.', 'Estude, leia, ensine e questione os próprios pensamentos.', 'A mente fica clara para planejar, avaliar e criar soluções.', 'background: #3f6073; color: #fff', 'Pico nevado contra o céu azul', '50% 50%'],
      ['fogo', 'condor', 'Fogo', 'Liberdade e espírito', 'Legado, meditação, transcendência e transmissão.', 'Sirva com consciência, lidere e confie em si.', 'Entusiasmo e alegria aparecem, e a sua presença inspira.', 'background: #9a3415; color: #fff', 'Fogueira atrás da silhueta de um condor de madeira', '50% 60%']]
@@ -145,7 +145,7 @@ paginaEvento({ id: 'evento', nome: 'Novo evento', inicio: '', fim: '', texto: 'A
   + veja([V.tv, V.vip, V.news]) },
 
 { slug: 'newsletter', dc: 'Newsletter', mod: 'newsletter', titulo: 'Newsletter', html:
-  dupla({ f: 'trilha', alt: 'Trilha na mata da montanha', pos: '50% 60%', h1: 'Novidades por email', lead: 'Receba as próximas datas e conte quais retiros interessam a você.', b: [bot('Fazer o cadastro oficial', 'https://condorblanco.com/newsletter-ptbr')] })
+  dupla({ f: 'mata', alt: 'Trilha na mata da montanha', pos: '50% 60%', h1: 'Novidades por email', lead: 'Receba as próximas datas e conte quais retiros interessam a você.', b: [bot('Fazer o cadastro oficial', 'https://condorblanco.com/newsletter-ptbr')] })
   + duo('Como funciona', passos([['Seus dados', 'Nome e email.'], ['Seus interesses', 'Soma Soul, Surya Week, Busca de Visão, Atman ou Retiro Essencial.'], ['Suas regras', 'As preferências podem ser mudadas em qualquer mensagem recebida.']]) + '<p style="margin-top: 18px">Por enquanto, o cadastro é feito na página oficial. No portal pronto, ele ficará aqui.</p>')
   + veja([V.vip, V.tv, V.paz]) },
 
