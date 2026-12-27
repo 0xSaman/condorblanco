@@ -55,10 +55,11 @@
       if (linha) linha.hidden = !v[c];
     });
     document.querySelectorAll('[data-saidas]').forEach((u) => {
-      u.replaceChildren(...saidas.map(([a, b]) => { const li = novo('li'); li.dataset.fim = b; li.append(novo('b', '', quando(a, b))); return li; }));
+      u.replaceChildren(...saidas.map(([a, b]) => { const li = novo('li', '', quando(a, b)); li.dataset.fim = b; return li; }));
       if (!saidas.length) u.append(novo('li', '', 'Datas em breve'));
     });
     document.querySelectorAll('[data-varias]').forEach((x) => { x.hidden = saidas.length < 2; });
+    document.querySelectorAll('[data-uma]').forEach((x) => { if (saidas.length > 1) x.hidden = true; });
     document.title = ev.nome + ' | Proposta Condor Blanco';
   }
   if (ehEvento ? !ev || !ligado(id) : !ligado(id)) {
@@ -69,5 +70,27 @@
   }
   const hoje = new Date().toLocaleDateString('sv-SE');
   document.querySelectorAll('[data-fim]').forEach((e) => { if (e.dataset.fim < hoje) e.hidden = true; });
+  // Abas da ficha do evento. O endereço guarda a aba aberta (#programacao), então dá para mandar o link dela.
+  const abas = [...document.querySelectorAll('[data-aba]')], ficha = document.getElementById('ficha');
+  const abrir = (nome) => abas.forEach((b) => {
+    const sim = b.dataset.aba === nome;
+    b.setAttribute('aria-selected', sim); b.tabIndex = sim ? 0 : -1;
+    document.getElementById(b.dataset.aba).dataset.ativa = sim;
+  });
+  if (abas.length) {
+    const daqui = (h) => abas.some((b) => '#' + b.dataset.aba === h);
+    const escolher = (b) => { abrir(b.dataset.aba); history.replaceState(null, '', '#' + b.dataset.aba); };
+    abrir(daqui(location.hash) ? location.hash.slice(1) : abas[0].dataset.aba);
+    if (daqui(location.hash)) requestAnimationFrame(() => ficha.scrollIntoView());
+    abas.forEach((b, i) => {
+      b.addEventListener('click', () => escolher(b));
+      b.addEventListener('keydown', (e) => {
+        const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault(); const x = abas[(n + abas.length) % abas.length]; escolher(x); x.focus();
+      });
+    });
+    pg.querySelectorAll('a[href^="#"]').forEach((a) => { const h = a.getAttribute('href'); if (daqui(h)) a.addEventListener('click', (e) => { e.preventDefault(); escolher(abas.find((b) => '#' + b.dataset.aba === h)); document.querySelector('.abas').scrollIntoView({ block: 'start' }); }); });
+  }
   document.querySelectorAll('.menu-cel a').forEach((a) => a.addEventListener('click', () => { a.closest('details').open = false; }));
 })();

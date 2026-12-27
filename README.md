@@ -22,7 +22,11 @@ Os textos ficam em `fonte/paginas.cjs` e as telas em `fonte/telas`. Depois de mu
 
 ### Evento de Verão
 
-É o evento principal, com uma programação diferente a cada ano. No painel "Módulos" dá para criar a temporada, trazer os eventos do ano anterior e adicionar, editar, desligar ou remover cada um. Um evento pode ter várias datas. Na demonstração, essas mudanças ficam só no navegador de quem faz.
+É o evento principal, com uma programação diferente a cada ano. No painel "Módulos" dá para criar a temporada, trazer os eventos do ano anterior e adicionar, editar, desligar ou remover cada um. Um evento pode ter várias datas.
+
+Todas as páginas de evento seguem o mesmo padrão: um quadro de resumo e cinco abas (O evento, Programação, Estadia, Participar, Como chegar). O texto de cada uma fica em `FICHAS`, em `fonte/paginas.cjs`; o que faltar usa o texto comum (`COMUM`). O endereço guarda a aba aberta, por exemplo `/atman#estadia`.
+
+ Na demonstração, essas mudanças ficam só no navegador de quem faz.
 
 Para mudar o que todos veem, edite `fonte/temporada.json`, aumente o número em `"v"`, marque os eventos novos com `"desde"` igual a esse número e rode `node fonte/montar.cjs`.
 

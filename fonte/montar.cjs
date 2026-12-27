@@ -1,6 +1,6 @@
 // Gera design/ a partir de fonte/. Uso: node fonte/montar.cjs
 const fs=require('fs'),S=__dirname+'/telas/',O=__dirname+'/../design/';
-const PG=require('./paginas.cjs'),{css,T}=require('./base.cjs'),{codigo}=require('./temporada.cjs'),LG=require('./logo.cjs');
+const PG=require('./paginas.cjs'),{ABAS,css,T}=require('./base.cjs'),{codigo}=require('./temporada.cjs'),LG=require('./logo.cjs');
 // Marcas [[DEFS]] e [[LOGO altura]] viram o desenho da logo; o desenho já posto é atualizado se fonte/logo.svg mudar
 const comLogo=x=>x.replace(/\[\[DEFS\]\]/g,()=>LG.defs).replace(/\[\[LOGO ([\w.]+)\]\]/g,(q,a)=>LG.logo(a)).replace(/<svg id="logo-desenho"[\s\S]*?<\/symbol><\/svg>/g,()=>LG.defs);
 for(const f of ['Main','Retiro','Sistema']){const p=__dirname+'/telas/'+f+'.dc.html';fs.writeFileSync(p,comLogo(fs.readFileSync(p,'utf8')))}
@@ -74,8 +74,11 @@ ${x.html}
  const site=corpo.replace(/href="@([\w-]+)(#[\w-]+)?"/g,(m,s,h='')=>s==='inicio'?`href="index.html${h}"`:(()=>{if(!mods[s])throw 'link '+s;return `href="${s}.html${h}" data-mod="${mods[s]}"`})()).replace(/Jornada\.dc\.html/g,'jornada.html');
  fs.writeFileSync(O+x.slug+'.html',`<!doctype html>\n<html lang="${l==='es'?'es':'pt-BR'}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<title>${x.titulo} | Proposta Condor Blanco</title>\n${G}\n<link rel="stylesheet" href="pagina.css">\n</head>\n<body class="pg">\n${site}\n<script src="temporada.js"></script>\n<script src="pagina.js"></script>\n</body>\n</html>\n`);
  const dcn=Object.fromEntries(PG.map(y=>[y.slug,y.dc]));
- let tela=corpo.replace(/href="@([\w-]+)(#[\w-]+)?"/g,(m,s)=>`href="${s==='inicio'?'Main':dcn[s]}.dc.html"`).replace(/fotos\/[a-z]+\.jpg/g,f=>{if(!blob[f])throw f;return blob[f]});
- fs.writeFileSync(S+x.dc+'.dc.html',`<!doctype html>\n<html lang="${l==='es'?'es':'pt-BR'}">\n<head>\n<meta charset="utf-8">\n<title>${x.titulo}</title>\n<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n${G}\n<style>\n${fonts(blob['fontes/im-fell-english.woff2'])}${css}</style>\n</helmet>\n<div class="pg">\n${tela}\n</div>\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":${ALT[x.dc]||4000}}}'>\nclass Component extends DCLogic { renderVals() { return {}; } }\n</script>\n</body>\n</html>\n`);
+ let tela=corpo.replace(/href="@([\w-]+)(#[\w-]+)?"/g,(m,s)=>`href="${s==='inicio'?'Main':dcn[s]}.dc.html"`).replace(/fotos\/[a-z0-9-]+\.jpg/g,f=>{if(!blob[f])throw f;return blob[f]});
+ // No canvas, as abas usam o estado do componente
+ if(x.abas)tela=tela.replace(/aria-selected="\w+" data-aba="(\w+)"/g,'aria-selected="{{s.$1}}" onClick="{{ir.$1}}"').replace(/id="(\w+)" aria-labelledby="aba-\w+" data-ativa="\w+"/g,(m,i)=>m.replace(/data-ativa="\w+"/,`data-ativa="{{s.${i}}}"`)).replace(/href="#(programacao|participar)"/g,'href="#ficha" onClick="{{ir.$1}}"');
+ const classe=x.abas?`class Component extends DCLogic {\n  state = { aba: 'evento' };\n  renderVals() {\n    const s = {}, ir = {};\n    ${JSON.stringify(ABAS.map(a=>a[0]))}.forEach((id) => { s[id] = String(this.state.aba === id); ir[id] = () => this.setState({ aba: id }); });\n    return { s, ir };\n  }\n}`:'class Component extends DCLogic { renderVals() { return {}; } }';
+ fs.writeFileSync(S+x.dc+'.dc.html',`<!doctype html>\n<html lang="${l==='es'?'es':'pt-BR'}">\n<head>\n<meta charset="utf-8">\n<title>${x.titulo}</title>\n<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n${G}\n<style>\n${fonts(blob['fontes/im-fell-english.woff2'])}${css}</style>\n</helmet>\n<div class="pg">\n${tela}\n</div>\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":${ALT[x.dc]||4000}}}'>\n${classe}\n</script>\n</body>\n</html>\n`);
 }
 // Cada escola abre no seu elemento
 let ini=fs.readFileSync(O+'index.html','utf8'),n=0;ini=ini.replace(/(class="cartao escola" href="escolas\.html)"/g,(m,a)=>a+'#'+['terra','agua','ar','fogo'][n++]+'"');fs.writeFileSync(O+'index.html',ini);
