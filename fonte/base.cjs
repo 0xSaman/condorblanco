@@ -13,9 +13,10 @@ body{margin:0;background:#17281f}
 .pg p{margin:0}.pg p+p{margin-top:16px}
 .pg ul,.pg ol,.pg dl,.pg dd{margin:0;padding:0;list-style:none}
 .pg img{display:block;width:100%;height:100%;object-fit:cover}
-.marca{font-family:'IM Fell English SC',serif;font-size:27px;line-height:1;white-space:nowrap}
+.pg .marca{display:block;flex:none;color:var(--logo,#e0c083)}
+.casa{display:flex;align-items:center;gap:14px}.selo{font-size:15px;font-weight:500}
 .topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;padding:10px ${LADO};background:#17281f;color:#edf2ec;font-size:17px;font-weight:500}
-.topo nav{display:flex;gap:36px}.topo nav a{display:inline-flex;align-items:center;min-height:44px}
+.topo nav{display:flex;gap:36px}.topo nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 .topo nav a[aria-current]{box-shadow:inset 0 -2px #f0b45a}
 .topo .fim{display:flex;align-items:center;gap:20px}
 .entrar{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border:1.5px solid #edf2ec;border-radius:23px}
@@ -69,17 +70,17 @@ body{margin:0;background:#17281f}
 .escola .t{padding:64px ${LADO};align-self:center}
 .escola .t h2{margin-bottom:6px}
 .pe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 60px;padding:44px ${LADO} 60px;background:#0f1c15;color:#ccd8cd;font-size:16px}
-.pe .marca{color:#edf2ec}.pe p{max-width:66ch}
+.pe .marca{margin-bottom:14px}.pe p{max-width:66ch}
 [hidden]{display:none!important}
-@media (max-width:1100px){.topo nav{gap:22px}.pg .fatos,.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.topo nav{gap:18px;font-size:16px}.topo{gap:14px}.pg .fatos,.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.topo nav,.so-tela{display:none!important}.menu-cel{display:block}}
 @media (max-width:900px){
-.topo nav,.so-tela{display:none!important}.menu-cel{display:block}
 .dupla,.duo,.escola{grid-template-columns:minmax(0,1fr)}.dupla figure{order:-1}
 .tres{grid-template-columns:minmax(0,1fr)}
 .sec{padding-top:60px;padding-bottom:60px}.larga{height:280px}.escola .f{min-height:300px}.escola .t{padding-top:36px;padding-bottom:56px}
 .passos li{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:620px){.lst{columns:1}.quatro{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.topo .logo{height:42px!important}.casa{gap:10px}.topo{gap:12px}.lst{columns:1}.quatro{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cart img{transition:none}.cart:hover img{transform:none}}
 `;
 const T = {

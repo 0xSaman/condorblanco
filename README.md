@@ -38,5 +38,5 @@ Direção visual em avaliação. Ainda não há aplicação, login, banco de dad
 - A aluna e a situação das inscrições são fictícias.
 - As fotos em `design/fotos` vêm das páginas e dos perfis oficiais da Condor Blanco (condorblanco.com e @yaikincb) e pertencem à organização e aos seus fotógrafos. Estão aqui só para avaliar a proposta: o uso no ar depende de autorização, com os arquivos originais. A capa teve um reflexo de lente removido.
 - A página fala em países. Uma cidade só aparece se tiver Kainapi na temporada.
-- O nome no topo é provisório e não é o logo da organização.
+- A logo pertence à Condor Blanco e foi vetorizada a partir da imagem recebida do responsável pela proposta. O desenho fica em `fonte/logo.svg`, em uma cor só. A cor muda no painel, em "Cor da logo".
 - Letras: IM Fell English (licença em `design/fontes`) e DM Sans, carregada do Google Fonts.

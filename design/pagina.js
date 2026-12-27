@@ -3,6 +3,7 @@
 (() => {
   let g = {};
   try { g = JSON.parse(localStorage.getItem('cb-modulos') || 'null') || {}; } catch (e) {}
+  if (/^#[0-9a-f]{6}$/i.test(g.cor || '')) document.documentElement.style.setProperty('--logo', g.cor); // cor da logo escolhida no painel
   const mod = g.mod || {}, temp = atualizar(g.temp) || TEMPORADA;
   const evs = porData(temp.anos[temp.ativa] || []), achar = (id) => evs.find((e) => e.id === id);
   const base = new Set(Object.values(TEMPORADA.anos).flat().map((e) => e.id)), pai = { espanhol: 'verao' };
