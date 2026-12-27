@@ -1,12 +1,15 @@
 // Conteúdo de cada página. Cada uma é um módulo: `mod` é o interruptor no painel; `pai`, o módulo de que ela depende.
 const { bot, bots, capa, dupla, fatos, sec, duo, p, lst, passos, quatro, larga, duv, veja } = require('./base.cjs');
+const { TEMPORADA, FOTOS, quando, porData } = require('./temporada.cjs');
+const EVS = porData(TEMPORADA.anos[TEMPORADA.ativa]), DC = {}, SLUG = { SomaSoul: 'soma-soul', SuryaWeek: 'surya-week', TipiDaLua: 'tipi-da-lua' };
+const pg = (e) => '@' + SLUG[e.pagina.replace('.dc.html', '')];
+const posDe = (f) => FOTOS.find((x) => x[0] === f)[2];
+const V_EV = Object.fromEntries(EVS.map((e) => [e.id, [pg(e), e.foto, e.nome, quando(e.inicio, e.fim), posDe(e.foto)]]));
 const WA = 'https://wa.me/message/KH5TM2JQBVXQI1';
 const equipe = (t = 'Falar com a equipe', c = 'b1') => bot(t, '@equipe', c);
 const V = {
-  retiros: ['@retiros', 'acampamento', 'Retiros de verão', 'Janeiro e fevereiro de 2027'],
-  soma: ['@soma-soul', 'maos', 'Soma Soul', '11 a 18 de janeiro', '35% 50%'],
-  surya: ['@surya-week', 'acampamento', 'Surya Week', '18 a 25 de janeiro'],
-  tipi: ['@tipi-da-lua', 'tipi', 'Tipi da Lua', '25 de janeiro a 3 de fevereiro', '70% 50%'],
+  verao: ['@evento-de-verao', 'acampamento', 'Evento de Verão', 'Temporada ' + TEMPORADA.ativa],
+  ...V_EV,
   busca: ['@busca-de-visao', 'trilha', 'Busca de Visão', '25 de janeiro a 3 de fevereiro', '50% 85%'],
   yaikin: ['@yaikin', 'yaikin', 'Seminário Yaikin', 'A partir de 14 de fevereiro'],
   atman: ['@atman', 'cabana', 'Retiro Atman', 'Sete saídas neste verão'],
@@ -19,7 +22,7 @@ const V = {
   vip: ['@grupo-vip', 'roda', 'Grupo VIP', 'Práticas pelo WhatsApp'],
   tv: ['@tv', 'condor', 'Condor Blanco TV', 'Vídeos no YouTube', '50% 60%']
 };
-const lugar = duo('Onde fica e como chegar', p('A Montanha Condor Blanco tem 400 hectares de rios de geleira, cachoeiras e mata nativa, na região de Pucón, no sul do Chile.') + `<div style="margin-top: 26px">${passos([['Até Temuco', 'É o aeroporto mais próximo. Há voos saindo de Santiago.'], ['Até Pucón', 'Transfers saem do aeroporto de Temuco durante o dia. De ônibus, a viagem desde Santiago leva cerca de 10 horas.'], ['Até a Montanha', 'O check-in é em Pucón. O transporte de ida e volta entre Pucón e a Montanha faz parte do retiro.']])}</div>` + bots(bot('Ver todos os detalhes da viagem', '@retiros#viagem', 'b2')));
+const lugar = duo('Onde fica e como chegar', p('A Montanha Condor Blanco tem 400 hectares de rios de geleira, cachoeiras e mata nativa, na região de Pucón, no sul do Chile.') + `<div style="margin-top: 26px">${passos([['Até Temuco', 'É o aeroporto mais próximo. Há voos saindo de Santiago.'], ['Até Pucón', 'Transfers saem do aeroporto de Temuco durante o dia. De ônibus, a viagem desde Santiago leva cerca de 10 horas.'], ['Até a Montanha', 'O check-in é em Pucón. O transporte de ida e volta entre Pucón e a Montanha está incluído.']])}</div>` + bots(bot('Ver todos os detalhes da viagem', '@evento-de-verao#viagem', 'b2')));
 const conversa = (t, x) => sec(`<div class="duo"><h2>${t}</h2><div class="corpo">${p(x)}${bots(equipe())}</div></div>`, 'esc');
 
 const viagem = [
@@ -32,49 +35,47 @@ const viagem = [
   ['O que o Chile exige na entrada?', 'As regras mudam. Confira em chile.travel antes de comprar a passagem.']
 ];
 
+// Todas as páginas de evento têm a mesma estrutura. O que for mudado no painel (data-ev) substitui o texto daqui.
+const SOBRE = {
+  soma: [['Voltar ao simples', ['Soma Soul usa a simplicidade da natureza como ponto de partida. Práticas antigas e contemporâneas ajudam a soltar a tensão, afinar os sentidos e refazer a ligação entre corpo e alma.']], ['No caminho', ['Kainapi', 'Banhos de rio e de ervas', 'Yoga e meditação', 'Dança livre e dançaterapia', 'Caminhadas no bosque', 'Cerimônias e canto']]],
+  surya: [['Uma semana para se transformar', ['Surya Week é um mergulho para quem quer conhecer melhor o próprio potencial. Em meio à mata e às montanhas, cada elemento abre uma porta: corpo, emoções, mente e espírito.']], ['Os quatro elementos', ['Terra: corpo e vitalidade', 'Água: emoções e tribo', 'Ar: clareza e criatividade', 'Fogo: espírito e entusiasmo']]],
+  tipi: [['Um tempo entre mulheres', ['O Tipi da Lua é um retiro feminino, com programação própria dentro do Evento de Verão.', 'As atividades e a condução ainda não foram divulgadas. Fale com a equipe para receber as informações assim que saírem.']]]
+};
+function paginaEvento(e, sobre = []) {
+  const novo = !e.pagina, fato = (n, c, val) => `<div data-campo="${c}"${val ? '' : ' hidden'}><dt>${n}</dt><dd data-ev="${c}">${val}</dd></div>`;
+  const dias = e.inicio ? Math.round((new Date(e.fim) - new Date(e.inicio)) / 864e5) + 1 + ' dias' : '';
+  return { slug: novo ? 'evento' : pg(e).slice(1), dc: novo ? 'Evento' : e.pagina.replace('.dc.html', ''), mod: e.id, titulo: e.nome, html:
+    `<header class="capa"><img data-ev="foto" src="fotos/${e.foto}.jpg" alt="" style="object-position: ${posDe(e.foto)}"><div><a class="volta" href="@evento-de-verao">Evento de Verão</a><p class="quando" data-ev="quando">${quando(e.inicio, e.fim)}</p><h1 data-ev="nome" style="overflow-wrap: anywhere">${e.nome}</h1><p class="lead" data-ev="texto">${e.texto}</p>${bots(equipe('Quero conversar com a equipe'))}</div></header>`
+    + `<dl class="fatos">${fato('Quando', 'quando', quando(e.inicio, e.fim))}<div><dt>Onde</dt><dd>Montanha Condor Blanco, Chile</dd></div>${fato('Duração', 'dias', dias)}${fato('Condução', 'conducao', e.conducao)}${fato('Para quem', 'publico', e.publico)}</dl>`
+    + (sobre[0] ? duo(sobre[0][0], p(...sobre[0][1])) : '') + (sobre[1] ? duo(sobre[1][0], lst(sobre[1][1]), 'esc') : '')
+    + duo('Como participar', passos([['Conversa', 'Você conta o que procura e tira dúvidas com a equipe.'], ['Escolha', 'Juntos, vocês definem o evento e a hospedagem.'], ['Inscrição', 'Com a vaga confirmada, chega o guia de viagem.']]))
+    + lugar + sec(`<h2 style="margin-bottom: 30px">Também no Evento de Verão</h2><div class="tres" data-temporada="outros">${EVS.filter((x) => x.id !== e.id).map((x) => require('./base.cjs').cart(V_EV[x.id])).join('')}</div>`, 'med') };
+}
 module.exports = [
 { slug: 'kainapi', dc: 'Kainapi', mod: 'kainapi', titulo: 'Kainapi', html:
   capa({ f: 'fogueira', alt: 'Fogueira com toras em volta, dentro de uma tenda', pos: '30% 100%', h1: 'Kainapi', lead: 'Uma tenda baixa, pedras quentes, ervas e canto. É a tenda de suor no jeito da Condor Blanco.', b: [equipe('Quero participar'), bot('Como acontece', '#como', 'b2')] })
   + duo('O que é', p('Outros povos chamam esta cerimônia de inipi ou temazcal. No Kainapi, a tenda é montada segundo uma geometria sagrada, e quem entra se volta para a própria origem e para a Mãe Terra.', 'Lá dentro, o calor traz à tona medos, angústias e lembranças. O silêncio, as rezas, os aromas e as canções abrem espaço para sentir e meditar. Não se usa nenhuma substância psicoativa.'))
   + sec(`<h2 style="margin-bottom: 36px">Os elementos dentro da tenda</h2>${quatro([['Tenda', 'Escura e acolhedora, representa o ventre da Mãe Terra.'], ['Fogo e pedras', 'O fogo aquece as pedras, chamadas de anciãs por serem as moradoras mais antigas do planeta.'], ['Plantas e água', 'Ervas e água viram vapor e banham quem está na roda.'], ['Ar e calor', 'Com a respiração e o calor, a mente se aquieta e a escuta se volta para dentro.']])}`, 'esc', 'como')
   + duo('Um para cada estação', p('O Kainapi costuma marcar a virada das estações, nos solstícios e equinócios.') + `<div style="margin-top: 26px">${passos([['Outono', 'Tempo de soltar o que já secou e deixar o passado para trás.'], ['Inverno', 'Noites longas e recolhimento, para quem chega leve a um novo processo.'], ['Primavera', 'A força da vida reaparece na terra e dentro de cada um.'], ['Verão', 'Auge da luz e da expansão, e também o começo da volta para dentro.']])}</div>`)
-  + duo('Onde tem nesta temporada', lst(['<b>Florianópolis, Brasil</b><br>Temporada de verão', '<b>Montanha Condor Blanco, Chile</b><br>Kainapi Fest, e cerimônias dentro dos retiros'], 'um') + `<p style="margin-top: 20px">As próximas datas serão publicadas aqui pela equipe de cada país. Valores e grupos são combinados com quem convidou você ou com a equipe.</p>`, 'med')
+  + duo('Onde tem nesta temporada', lst(['<b>Florianópolis, Brasil</b><br>Temporada de verão', '<b>Montanha Condor Blanco, Chile</b><br>Kainapi Fest, e cerimônias dentro do Evento de Verão'], 'um') + `<p style="margin-top: 20px">As próximas datas serão publicadas aqui pela equipe de cada país. Valores e grupos são combinados com quem convidou você ou com a equipe.</p>`, 'med')
   + sec(`<p class="nota"><b>Antes de entrar:</b> o calor é intenso. Se você está grávida, tem problema de coração ou de pressão, ou toma remédio de uso contínuo, converse com seu médico e avise a equipe.</p>`)
-  + veja([V.retiros, V.busca, V.atman]) },
+  + veja([V.verao, V.busca, V.atman]) },
 
-{ slug: 'retiros', dc: 'Retiros', mod: 'retiros', titulo: 'Retiros de verão', html:
-  capa({ f: 'montanha', alt: 'Sol nascendo sobre a Montanha Condor Blanco', pos: '40% 60%', quando: 'Janeiro e fevereiro de 2027', h1: 'Retiros de verão', lead: 'Dias de descanso, natureza e autoconhecimento em um santuário natural nos Andes chilenos.', b: [bot('Escolher meu retiro', '#opcoes'), equipe('Agendar uma conversa', 'b2')] })
-  + duo('Uma pausa de verdade', p('Os retiros são imersões guiadas por instrutores de vários países. Juntam práticas ancestrais dos 4 elementos com ferramentas atuais de autoconhecimento, em um caminho criado por Suryavan Solar e Sol Deva Nita, fundadores da Condor Blanco, com mais de 40 anos de tradição.', 'A ideia é simples: sair do ritmo das telas e da cidade para rever prioridades, recuperar o ânimo e enxergar com clareza o próximo passo.'))
-  + sec(`<h2 style="margin-bottom: 30px">Escolha a sua experiência</h2><div class="tres" style="row-gap: 24px">${[V.soma, V.surya, V.tipi, V.busca, V.atman, V.yaikin].map(require('./base.cjs').cart).join('')}</div><p style="margin-top: 26px; max-width: 66ch">Está em dúvida? Uma conversa com a equipe ajuda a achar o retiro certo para o seu momento.</p>`, 'med', 'opcoes')
-  + duo('O que você vai viver', lst(['Kainapi, a tenda de suor', 'Banhos de rio e de ervas', 'Caminhadas no bosque e até cachoeiras', 'Práticas de contato com a terra', 'Círculos de tambor e canto', 'Cerimônias e rituais', 'Yoga e meditação', 'Movimento logo cedo', 'Dança livre e dançaterapia', 'Terapia do gelo', 'Hábitos sustentáveis']) + '<p style="margin-top: 18px">A programação pode mudar com o clima.</p>')
+{ slug: 'evento-de-verao', dc: 'EventoDeVerao', mod: 'verao', titulo: 'Evento de Verão', html:
+  capa({ f: 'montanha', alt: 'Sol nascendo sobre a Montanha Condor Blanco', pos: '40% 60%', quando: `Temporada <span data-ano>${TEMPORADA.ativa}</span>`, h1: 'Evento de Verão', lead: 'O maior encontro da Condor Blanco: vários eventos em uma só temporada, na reserva ecológica no sul do Chile.', b: [bot('Ver a programação', '#programacao'), equipe('Agendar uma conversa', 'b2')] })
+  + sec(`<h2 style="margin-bottom: 30px">Programação <span data-ano style="font-family: 'DM Sans', sans-serif; font-size: .72em; font-weight: 500">${TEMPORADA.ativa}</span></h2><div class="tres" data-temporada="cartoes" style="row-gap: 24px">${EVS.map((e) => require('./base.cjs').cart(V_EV[e.id])).join('')}</div><p style="margin-top: 26px; max-width: 66ch">A programação muda a cada ano. Está em dúvida entre um evento e outro? A equipe ajuda a escolher.</p>`, 'med', 'programacao')
+  + duo('Uma pausa de verdade', p('Todo verão, gente de várias partes do mundo se encontra na Montanha. Cada evento é uma imersão guiada por instrutores experientes, que junta práticas ancestrais dos 4 elementos com ferramentas atuais de autoconhecimento. O caminho foi criado por Suryavan Solar e Sol Deva Nita, fundadores da Condor Blanco, com mais de 40 anos de tradição.', 'A ideia é simples: sair do ritmo das telas e da cidade para rever prioridades, recuperar o ânimo e enxergar com clareza o próximo passo.'))
   + larga('roda', 'Roda de pessoas de mãos dadas dentro do domo', '50% 40%')
-  + duo('Um dia na Montanha', passos([['Cedo', 'Yoga, meditação, disciplina Kai ou dança, conforme a semana.'], ['Manhã', 'Café e atividades dentro e fora do domo.'], ['Tarde', 'Almoço, práticas da semana e lanche.'], ['Noite', 'Jantar e um encontro em grupo.']]))
+  + duo('O que você vai viver', lst(['Kainapi, a tenda de suor', 'Banhos de rio e de ervas', 'Caminhadas no bosque e até cachoeiras', 'Práticas de contato com a terra', 'Círculos de tambor e canto', 'Cerimônias e rituais', 'Yoga e meditação', 'Movimento logo cedo', 'Dança livre e dançaterapia', 'Terapia do gelo', 'Hábitos sustentáveis']) + '<p style="margin-top: 18px">As atividades variam conforme o evento e o clima.</p>')
+  + duo('Um dia na Montanha', passos([['Cedo', 'Yoga, meditação, disciplina Kai ou dança, conforme a semana.'], ['Manhã', 'Café e atividades dentro e fora do domo.'], ['Tarde', 'Almoço, práticas da semana e lanche.'], ['Noite', 'Jantar e um encontro em grupo.']]), 'med')
   + sec(`<h2 style="margin-bottom: 36px">Como é ficar lá</h2>${quatro([['Simples', 'Camping e banheiros compartilhados. Alguns domos podem ser alugados, conforme a disponibilidade.'], ['Comida', 'Cardápio ovolactovegetariano, pensado para nutrir e desintoxicar.'], ['Comunidade', 'Atividades abertas e gente de várias partes do mundo.'], ['Família', 'Crianças são bem-vindas. Há vaga de participante e de acompanhante.']])}`, 'esc')
-  + duo('Este retiro é para você se', lst(['Quer viver a natureza em família', 'Busca equilíbrio entre vida material e espiritual', 'Sente que se desconectou de si', 'Está repensando o sentido da vida', 'Quer práticas espirituais sem dogma', 'Lidera pessoas e quer rever suas metas']))
-  + sec(`<div class="duo"><div><h2>Viagem e preparo</h2><p style="margin-top: 18px">A Montanha tem 400 hectares e fica na região de Pucón, no sul do Chile.</p></div><div>${duv(viagem)}</div></div>`, 'med', 'viagem')
-  + conversa('Vamos conversar?', 'A inscrição começa com uma entrevista. A equipe ouve o que você procura, tira dúvidas e indica o retiro.') },
+  + duo('É para você se', lst(['Quer viver a natureza em família', 'Busca equilíbrio entre vida material e espiritual', 'Sente que se desconectou de si', 'Está repensando o sentido da vida', 'Quer práticas espirituais sem dogma', 'Lidera pessoas e quer rever suas metas']))
+  + sec(`<div class="duo"><div><h2>Viagem e preparo</h2><p style="margin-top: 18px">A reserva tem 400 hectares e fica na região de Pucón, no sul do Chile.</p></div><div>${duv(viagem)}</div></div>`, 'med', 'viagem')
+  + conversa('Vamos conversar?', 'A inscrição começa com uma entrevista. A equipe ouve o que você procura, tira dúvidas e indica o evento.')
+  + veja([V.busca, V.atman, V.yaikin], 'Também na Montanha') },
 
-{ slug: 'soma-soul', dc: 'SomaSoul', mod: 'soma', pai: 'retiros', titulo: 'Soma Soul', html:
-  capa({ f: 'maos', alt: 'Mãos em concha segurando uma flor dentro da água', pos: '40% 40%', volta: ['@retiros', 'Retiros de verão'], quando: '11 a 18 de janeiro de 2027', h1: 'Soma Soul', lead: 'Um retiro somático e sensorial para voltar ao corpo e escutar a voz da alma.', b: [equipe('Quero conversar com a equipe')] })
-  + fatos([['Quando', '11 a 18 de janeiro'], ['Onde', 'Montanha Condor Blanco, Chile'], ['Duração', '8 dias'], ['Condução', 'Sol Deva Nita e convidados']])
-  + duo('Voltar ao simples', p('Soma Soul usa a simplicidade da natureza como ponto de partida. Práticas antigas e contemporâneas ajudam a soltar a tensão, afinar os sentidos e refazer a ligação entre corpo e alma.', 'Sol Deva Nita conduz a semana, ao lado de convidados especiais.'))
-  + duo('No caminho', lst(['Kainapi', 'Banhos de rio e de ervas', 'Yoga e meditação', 'Dança livre e dançaterapia', 'Caminhadas no bosque', 'Cerimônias e canto']), 'esc')
-  + duo('Como participar', passos([['Conversa', 'Você conta o que procura e tira dúvidas com a equipe.'], ['Escolha', 'Juntos, vocês definem a semana e a hospedagem.'], ['Inscrição', 'Com a vaga confirmada, chega o guia de viagem.']]))
-  + lugar + veja([V.surya, V.tipi, V.busca]) },
-
-{ slug: 'surya-week', dc: 'SuryaWeek', mod: 'surya', pai: 'retiros', titulo: 'Surya Week', html:
-  capa({ f: 'acampamento', alt: 'Barracas e domo no acampamento da montanha ao anoitecer', pos: '50% 60%', volta: ['@retiros', 'Retiros de verão'], quando: '18 a 25 de janeiro de 2027', h1: 'Surya Week', lead: 'A semana iniciática da Montanha: imersão nos quatro elementos com Suryavan Solar.', b: [equipe('Quero conversar com a equipe')] })
-  + fatos([['Quando', '18 a 25 de janeiro'], ['Onde', 'Montanha Condor Blanco, Chile'], ['Duração', '8 dias'], ['Condução', 'Suryavan Solar']])
-  + duo('Uma semana para se transformar', p('Surya Week é um mergulho para quem quer conhecer melhor o próprio potencial. Em meio à mata e às montanhas, cada elemento abre uma porta: corpo, emoções, mente e espírito.', 'Suryavan Solar, fundador da Condor Blanco, conduz o grupo do começo ao fim.'))
-  + sec(quatro([['Terra', 'Corpo, vitalidade e presença.'], ['Água', 'Emoções, serenidade e tribo.'], ['Ar', 'Clareza, estudo e criatividade.'], ['Fogo', 'Espírito, serviço e entusiasmo.']]), 'esc')
-  + duo('Como participar', passos([['Conversa', 'Você conta o que procura e tira dúvidas com a equipe.'], ['Escolha', 'Juntos, vocês definem a semana e a hospedagem.'], ['Inscrição', 'Com a vaga confirmada, chega o guia de viagem.']]))
-  + lugar + veja([V.soma, V.busca, V.escolas]) },
-
-{ slug: 'tipi-da-lua', dc: 'TipiDaLua', mod: 'tipi', pai: 'retiros', titulo: 'Tipi da Lua', html:
-  capa({ f: 'tipi', alt: 'Tipi branco no meio da mata de outono', pos: '60% 40%', volta: ['@retiros', 'Retiros de verão'], quando: '25 de janeiro a 3 de fevereiro de 2027', h1: 'Tipi da Lua', lead: 'Retiro feminino na Montanha Condor Blanco.', b: [equipe('Quero saber mais'), bot('Acompanhar no Instagram', 'https://www.instagram.com/condorblancooficial/', 'b2')] })
-  + fatos([['Quando', '25 de janeiro a 3 de fevereiro'], ['Onde', 'Montanha Condor Blanco, Chile'], ['Para quem', 'Mulheres'], ['Programação', 'Em breve']])
-  + duo('Um tempo entre mulheres', p('O Tipi da Lua acontece nos mesmos dias da Busca de Visão e tem programação própria.', 'As atividades e a condução ainda não foram divulgadas. Fale com a equipe para receber as informações assim que saírem.'))
-  + lugar + veja([V.soma, V.busca, V.kainapi]) },
+...EVS.map((e) => paginaEvento(e, SOBRE[e.id])),
+paginaEvento({ id: 'evento', nome: 'Novo evento', inicio: '', fim: '', texto: 'A descrição escrita no painel aparece aqui.', conducao: '', publico: '', foto: 'montanha' }),
 
 { slug: 'busca-de-visao', dc: 'BuscaDeVisao', mod: 'busca', titulo: 'Busca de Visão', html:
   capa({ f: 'trilha', alt: 'Grupo reunido em uma trilha da mata, ao lado de um tipi', pos: '50% 70%', quando: '25 de janeiro a 3 de fevereiro de 2027', h1: 'Busca de Visão', lead: 'Também chamada de Visão do Falcão. Um rito de passagem com os quatro elementos, a montanha e você.', b: [equipe('Quero participar'), bot('Ver a programação', '#dias', 'b2')] })
@@ -89,7 +90,7 @@ module.exports = [
 { slug: 'yaikin', dc: 'Yaikin', mod: 'yaikin', titulo: 'Seminário Yaikin', html:
   capa({ f: 'yaikin', alt: 'Círculo de pessoas com ponchos andinos sentadas na neve', pos: '50% 50%', quando: 'A partir de 14 de fevereiro de 2027', h1: 'Seminário Yaikin', lead: 'Viver, aprender e trabalhar em comunidade na Montanha Condor Blanco.', b: [bot('Ver o Yaikin no Instagram', 'https://www.instagram.com/yaikincb/'), equipe('Perguntar à equipe', 'b2')] })
   + fatos([['Começa em', '14 de fevereiro'], ['Término', 'A confirmar'], ['Onde', 'Montanha Condor Blanco, Chile'], ['Criação', 'Suryavan Solar']])
-  + duo('Formar pessoas inteiras', p('O Yaikin é o treinamento de montanha da Condor Blanco. Em vez de aulas soltas, a formação acontece na convivência: estudar, caminhar, conviver e cuidar do lugar fazem parte do mesmo aprendizado.', 'É diferente dos retiros de verão e tem programação própria.'))
+  + duo('Formar pessoas inteiras', p('O Yaikin é o treinamento de montanha da Condor Blanco. Em vez de aulas soltas, a formação acontece na convivência: estudar, caminhar, conviver e cuidar do lugar fazem parte do mesmo aprendizado.', 'É diferente do Evento de Verão e tem programação própria.'))
   + sec(quatro([['Ensinamentos', 'Conteúdo organizado em módulos.'], ['Convivência', 'A rotina compartilhada de uma comunidade.'], ['Excursões', 'Saídas pela natureza da região.'], ['Trabalho comunitário', 'Cuidado com a Montanha feito em grupo.']]), 'esc')
   + lugar + veja([V.atman, V.busca, V.escolas]) },
 
@@ -112,7 +113,7 @@ module.exports = [
   + duo('Como se aprende', lst(['Aulas ao vivo com troca entre turma e professores', 'Estudos de caso', 'Atividades reflexivas', 'Vivências que passam pelo corpo', 'Acompanhamento docente', 'Produção de artigo científico']))
   + duo('Quem ensina', p('São 18 professores, entre clínicos, autores e pesquisadores.') + `<div style="margin-top: 22px">${lst(['Adana Omágua', 'Pedro Andrade', 'Sol Deva Nita', 'Vanessa Lamty', 'Tatiana Paranaguá', 'Sônia Gomes', 'Aline Castro', 'Glauber Loures', 'Renato Yaramo', 'Solange Silexi', 'Livia Cardoso Sinariani', 'Osvaldo Casonato Aragol', 'Mauro Press Maksuri', 'Clarissa Haddad Yakiara', 'Salvador Berga Coris', 'Waldir Correa Prata', 'Letícia Pacheco', 'Mylla Carneiro'])}</div>`, 'med')
   + sec(`<div class="duo"><h2>Dúvidas</h2>${duv([['Preciso ser psicólogo?', 'Não. Podem participar terapeutas, educadores e profissionais de saúde, RH e áreas próximas. É preciso ter diploma de graduação.'], ['Vou poder atuar como psicólogo?', 'Não. A pós amplia a sua prática, mas não substitui a graduação em Psicologia nem dá registro no CRP.'], ['Como é o trabalho final?', 'Um artigo científico, com orientação dos professores.'], ['O estágio no Chile é obrigatório?', 'Não. É opcional e pago separadamente.'], ['Quanto custa?', 'A equipe informa valores e formas de pagamento pelo WhatsApp (28) 9 9927-1133.']])}</div>`)
-  + veja([V.master, V.escolas, V.retiros]) },
+  + veja([V.master, V.escolas, V.verao]) },
 
 { slug: 'masterclass', dc: 'Masterclass', mod: 'masterclass', titulo: 'Masterclass: a mulher na segunda metade da vida', html:
   dupla({ f: 'rio', alt: 'Rio de pedras na mata da montanha', pos: '40% 50%', cor: '#175c69', volta: ['@inicio#formacao', 'Cursos'], quando: 'Quinta, 7 de janeiro de 2027, às 19h', h1: 'A mulher na segunda metade da vida', lead: 'Aula gratuita, ao vivo, para quem atende mulheres a partir dos 40 anos.', b: [bot('Fazer a inscrição oficial', 'https://longeva.condorblanco.com/'), equipe('Tirar dúvidas', 'b2')] })
@@ -132,7 +133,7 @@ module.exports = [
      ['fogo', 'condor', 'Fogo', 'Liberdade e espírito', 'Legado, meditação, transcendência e transmissão.', 'Sirva com consciência, lidere e confie em si.', 'Entusiasmo e alegria aparecem, e a sua presença inspira.', 'background: #9a3415; color: #fff', 'Fogueira atrás da silhueta de um condor de madeira', '50% 60%']]
     .map(([id, f, n, tema, val, dia, eq, cor, alt, pos], i) => `<section class="escola" id="${id}" style="${cor}"><div class="f"${i % 2 ? ' style="order: 0"' : ''}><img src="fotos/${f}.jpg" alt="${alt}" style="object-position: ${pos}"></div><div class="t"><h2>${n}</h2><p style="font-size: 21px; font-weight: 600">${tema}</p><p>${val}</p><h3 style="margin: 28px 0 6px; font-size: 26px">No dia a dia</h3><p>${dia}</p><h3 style="margin: 22px 0 6px; font-size: 26px">Em equilíbrio</h3><p>${eq}</p></div></section>`).join('')
   + conversa('Qual elemento chama você?', 'Conte à equipe o que está vivendo. Ela indica por onde começar.')
-  + veja([V.retiros, V.pos, V.paz]) },
+  + veja([V.verao, V.pos, V.paz]) },
 
 { slug: 'sintonize', dc: 'Sintonize', mod: 'sintonize', titulo: 'Sintonize na Paz', html:
   capa({ f: 'montanha', alt: 'Sol nascendo sobre a montanha', pos: '10% 50%', quando: 'Sábado, 15 de maio de 2027', h1: 'Sintonize na Paz', lead: 'Uma meditação pela paz mundial, online e gratuita, com gente de mais de 30 países.', b: [bot('Fazer o cadastro oficial', 'https://sintonize.condorblanco.com/'), bot('Ver os horários', '#horarios', 'b2')] })
@@ -160,12 +161,13 @@ module.exports = [
 { slug: 'equipe', dc: 'Equipe', mod: 'equipe', titulo: 'Fale com a equipe', html:
   dupla({ f: 'acampamento', alt: 'Acampamento da montanha ao anoitecer', pos: '30% 60%', h1: 'Fale com a equipe', lead: 'Conte o que você procura. Uma pessoa responde e ajuda a escolher.', b: [bot('Conversar no WhatsApp', WA)] })
   + duo('Outros contatos', passos([['Retiros e eventos', 'WhatsApp (11) 97734-7535<br><a href="mailto:eventos@condorblanco.com" style="font-weight: 600">eventos@condorblanco.com</a>'], ['Pós e masterclass', 'WhatsApp (28) 9 9927-1133<br><a href="mailto:comercial@condorblanco.com" style="font-weight: 600">comercial@condorblanco.com</a>'], ['Sintonize na Paz', '<a href="mailto:tune@condorblanco.com" style="font-weight: 600">tune@condorblanco.com</a>'], ['Escritório no Brasil', 'Avenida Anápolis, 100, Bethaville, Barueri, SP'], ['Instagram', '<a href="https://www.instagram.com/condorblancooficial/" style="font-weight: 600">@condorblancooficial</a>']]))
-  + veja([V.retiros, V.pos, V.kainapi], 'Talvez você procure') },
+  + veja([V.verao, V.pos, V.kainapi], 'Talvez você procure') },
 
-{ slug: 'verano', dc: 'Verano', mod: 'espanhol', pai: 'retiros', lang: 'es', titulo: 'Retiros de verano', html:
-  capa({ f: 'montanha', alt: 'Amanecer sobre la Montaña Condor Blanco', pos: '40% 60%', volta: ['@inicio', 'Inicio'], quando: 'Enero y febrero de 2027', h1: 'Retiros de verano', lead: 'Días de descanso, naturaleza y autoconocimiento en un santuario natural de los Andes chilenos.', b: [bot('Elegir mi retiro', '#opciones'), bot('Hablar con el equipo', WA, 'b2')] })
+{ slug: 'verano', dc: 'Verano', mod: 'espanhol', pai: 'verao', lang: 'es', titulo: 'Evento de Verano', html:
+  capa({ f: 'montanha', alt: 'Amanecer sobre la Montaña Condor Blanco', pos: '40% 60%', volta: ['@inicio', 'Inicio'], quando: `Temporada <span data-ano>${TEMPORADA.ativa}</span>`, h1: 'Evento de Verano', lead: 'El mayor encuentro de Condor Blanco: varios eventos en una sola temporada, en la reserva ecológica en el sur de Chile.', b: [bot('Ver el programa', '#opciones'), bot('Hablar con el equipo', WA, 'b2')] })
   + duo('Una pausa de verdad', p('Son inmersiones guiadas por instructores de varios países. Unen prácticas ancestrales de los 4 elementos con herramientas actuales de autoconocimiento, en un camino creado por Suryavan Solar y Sol Deva Nita, con más de 40 años de tradición.', 'La idea es sencilla: dejar por unos días las pantallas y la ciudad, recuperar el ánimo y ver con claridad el próximo paso.'))
-  + sec(`<div class="duo"><div><h2>Elige tu experiencia</h2><p style="margin-top: 18px">Las páginas de cada retiro están por ahora en portugués.</p></div>${passos([['<a href="@soma-soul">Soma Soul</a>', '11 al 18 de enero. Retiro somático y sensorial, con Sol Deva Nita e invitados.'], ['<a href="@surya-week">Surya Week</a>', '18 al 25 de enero. Semana iniciática con Suryavan Solar.'], ['<a href="@busca-de-visao">Búsqueda de Visión</a>', '25 de enero al 3 de febrero. Rito de paso, también llamado Visión del Halcón.'], ['<a href="@tipi-da-lua">Tipi de la Luna</a>', '25 de enero al 3 de febrero. Retiro femenino.'], ['<a href="@yaikin">Seminario Yaikin</a>', 'Desde el 14 de febrero. Vida y aprendizaje en comunidad.'], ['<a href="@atman">Retiro Atman</a>', 'Siete salidas en verano. Cabaña, silencio y ritmo propio.']])}</div>`, 'esc', 'opciones')
+  + sec(`<div class="duo"><div><h2>Elige tu experiencia</h2><p style="margin-top: 18px">Las páginas de cada evento están por ahora en portugués.</p></div><ol class="passos" data-temporada="es">${EVS.map((e) => `<li><b><a href="${pg(e)}">${e.nome}</a></b><span>${quando(e.inicio, e.fim, false, 'es')}. ${e.texto_es || ''}</span></li>`).join('')}</ol></div>`, 'esc', 'opciones')
+  + duo('También en la Montaña', passos([['<a href="@busca-de-visao">Búsqueda de Visión</a>', '25 de enero al 3 de febrero. Rito de paso, también llamado Visión del Halcón.'], ['<a href="@yaikin">Seminario Yaikin</a>', 'Desde el 14 de febrero. Vida y aprendizaje en comunidad.'], ['<a href="@atman">Retiro Atman</a>', 'Siete salidas en verano. Cabaña, silencio y ritmo propio.']]))
   + duo('Qué vas a vivir', lst(['Kainapi, la tienda de sudor', 'Baños de río y de hierbas', 'Caminatas por el bosque y cascadas', 'Círculos de tambor y canto', 'Yoga y meditación', 'Danza libre', 'Ceremonias', 'Terapia de hielo']) + '<p style="margin-top: 18px">El programa puede cambiar según el clima.</p>')
   + sec(`<h2 style="margin-bottom: 36px">Cómo es quedarse</h2>${quatro([['Simple', 'Camping y baños compartidos. Algunos domos se pueden arrendar, según disponibilidad.'], ['Comida', 'Menú ovolactovegetariano.'], ['Comunidad', 'Gente de muchas partes del mundo.'], ['Familia', 'Los niños son bienvenidos, con opción de acompañante.']])}`, 'med')
   + duo('Cómo llegar', passos([['A Temuco', 'Es el aeropuerto más cercano. Hay vuelos desde Santiago.'], ['A Pucón', 'Traslados durante todo el día desde el aeropuerto. En bus desde Santiago son unas 10 horas.'], ['A la Montaña', 'El check-in es en Pucón, y desde allí el transporte está incluido. Conviene llegar un día antes.']]) + '<p style="margin-top: 18px">El seguro de viaje es obligatorio.</p>') }

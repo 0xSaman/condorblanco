@@ -83,9 +83,9 @@ body{margin:0;background:#17281f}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cart img{transition:none}.cart:hover img{transform:none}}
 `;
 const T = {
-  pt: { menu: [['retiros', 'Retiros'], ['inicio#agenda', 'Agenda'], ['escolas', 'Escolas'], ['inicio#formacao', 'Cursos'], ['inicio#paises', 'Países']], outra: ['verano', 'Español', 'es'], entrar: 'Entrar', nav: 'Principal', ver: 'Veja também',
+  pt: { menu: [['evento-de-verao', 'Evento de Verão'], ['inicio#agenda', 'Agenda'], ['escolas', 'Escolas'], ['inicio#formacao', 'Cursos'], ['inicio#paises', 'Países']], outra: ['verano', 'Español', 'es'], entrar: 'Entrar', nav: 'Principal', ver: 'Veja também',
     pe: 'Proposta de design, não é o site oficial. Informações reunidas nas páginas públicas da Condor Blanco em dezembro de 2026. Fotos das páginas e dos perfis oficiais.', volta: 'Voltar ao início' },
-  es: { menu: [['verano', 'Retiros'], ['inicio#agenda', 'Agenda'], ['escolas', 'Escuelas'], ['inicio#formacao', 'Cursos'], ['inicio#paises', 'Países']], outra: ['retiros', 'Português', 'pt-BR'], entrar: 'Entrar', nav: 'Principal', ver: 'Mira también',
+  es: { menu: [['verano', 'Evento de Verano'], ['inicio#agenda', 'Agenda'], ['escolas', 'Escuelas'], ['inicio#formacao', 'Cursos'], ['inicio#paises', 'Países']], outra: ['evento-de-verao', 'Português', 'pt-BR'], entrar: 'Entrar', nav: 'Principal', ver: 'Mira también',
     pe: 'Propuesta de diseño, no es el sitio oficial. Información reunida en las páginas públicas de Condor Blanco en diciembre de 2026. Fotos de las páginas y perfiles oficiales.', volta: 'Volver al inicio' }
 };
 const foto = (f, alt, pos = '50% 50%') => `<img src="fotos/${f}.jpg" alt="${alt}" style="object-position: ${pos}">`;

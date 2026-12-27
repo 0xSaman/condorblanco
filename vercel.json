@@ -4,5 +4,12 @@
   "buildCommand": null,
   "installCommand": null,
   "outputDirectory": "design",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/retiros",
+      "destination": "/evento-de-verao",
+      "permanent": false
+    }
+  ]
 }

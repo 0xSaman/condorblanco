@@ -11,7 +11,7 @@ Na Vercel, `vercel.json` publica a pasta `design/` como raiz do site. Deixe **Ro
 | Arquivo | Tela |
 |---|---|
 | `design/index.html` | Página inicial, montada por módulos. O botão "Módulos", no canto da tela, abre o painel para ligar, desligar e criar |
-| `design/kainapi.html`, `retiros`, `soma-soul`, `surya-week`, `tipi-da-lua`, `busca-de-visao`, `yaikin`, `atman`, `pos-graduacao`, `masterclass`, `escolas`, `sintonize`, `newsletter`, `grupo-vip`, `tv`, `equipe`, `verano` | Páginas próprias. Cada uma é um módulo: desligado no painel, a página sai do ar e os links para ela somem |
+| `design/kainapi.html`, `evento-de-verao`, `soma-soul`, `surya-week`, `tipi-da-lua`, `busca-de-visao`, `yaikin`, `atman`, `pos-graduacao`, `masterclass`, `escolas`, `sintonize`, `newsletter`, `grupo-vip`, `tv`, `equipe`, `verano`, `evento` (modelo dos eventos criados no painel) | Páginas próprias. Cada uma é um módulo: desligado no painel, a página sai do ar e os links para ela somem |
 | `design/retiro.html` | Página de um retiro, no celular |
 | `design/jornada.html` | Área do aluno, no celular |
 | `design/guia-visual.html` | Cores, letras, cartões e botões |
@@ -19,6 +19,12 @@ Na Vercel, `vercel.json` publica a pasta `design/` como raiz do site. Deixe **Ro
 ## Editar
 
 Os textos ficam em `fonte/paginas.cjs` e as telas em `fonte/telas`. Depois de mudar, rode `node fonte/montar.cjs` para gerar a pasta `design/`.
+
+### Evento de Verão
+
+É o evento principal, com uma programação diferente a cada ano. No painel "Módulos" dá para criar a temporada, trazer os eventos do ano anterior e adicionar, editar, desligar ou remover cada um. Na demonstração, essas mudanças ficam só no navegador de quem faz.
+
+Para mudar o que todos veem, edite `fonte/temporada.json`, aumente o número em `"v"` e rode `node fonte/montar.cjs`.
 
 ## Situação
 

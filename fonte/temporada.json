@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "ativa": "2027",
+  "anos": {
+    "2027": [
+      { "id": "soma", "nome": "Soma Soul", "inicio": "2027-01-11", "fim": "2027-01-18", "texto": "Retiro somático e sensorial para voltar ao corpo com atenção.", "texto_es": "Retiro somático y sensorial, con Sol Deva Nita e invitados.", "conducao": "Sol Deva Nita e convidados", "publico": "", "foto": "maos", "pagina": "SomaSoul.dc.html" },
+      { "id": "surya", "nome": "Surya Week", "inicio": "2027-01-18", "fim": "2027-01-25", "texto": "A semana iniciática, com imersão nos quatro elementos.", "texto_es": "Semana iniciática con Suryavan Solar.", "conducao": "Suryavan Solar", "publico": "", "foto": "acampamento", "pagina": "SuryaWeek.dc.html" },
+      { "id": "tipi", "nome": "Tipi da Lua", "inicio": "2027-01-25", "fim": "2027-02-03", "texto": "Retiro feminino na Montanha Condor Blanco.", "texto_es": "Retiro femenino.", "conducao": "", "publico": "Mulheres", "foto": "tipi", "pagina": "TipiDaLua.dc.html" }
+    ]
+  }
+}
