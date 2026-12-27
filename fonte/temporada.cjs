@@ -1,7 +1,7 @@
 // Eventos que acontecem dentro do Evento de Verão. Para mudar o que todos veem, edite temporada.json e rode montar.cjs.
 const fs = require('fs');
 const TEMPORADA = JSON.parse(fs.readFileSync(__dirname + '/temporada.json', 'utf8'));
-const FOTOS = [['montanha', 'Montanha ao nascer do sol', '40% 60%'], ['maos', 'Mãos com uma flor na água', '38% 50%'], ['acampamento', 'Acampamento ao anoitecer', '50% 60%'], ['tipi', 'Tipi na mata', '70% 45%'], ['trilha', 'Trilha na mata', '50% 75%'], ['cabana', 'Bosque', '50% 60%'], ['rio', 'Rio de pedras', '40% 50%'], ['roda', 'Roda de pessoas', '50% 40%'], ['condor', 'Fogueira e condor', '60% 50%'], ['inverno', 'Pico nevado', '50% 40%']];
+const FOTOS = [['montanha', 'Montanha ao nascer do sol', '40% 60%'], ['maos', 'Mãos com uma flor na água', '38% 50%'], ['acampamento', 'Acampamento ao anoitecer', '50% 60%'], ['tenda', 'Tenda de suor e fogueira', '60% 40%'], ['tipi', 'Tipi na mata', '70% 45%'], ['trilha', 'Trilha na mata', '50% 75%'], ['cabana', 'Bosque', '50% 60%'], ['rio', 'Rio de pedras', '40% 50%'], ['roda', 'Roda de pessoas', '50% 40%'], ['condor', 'Fogueira e condor', '60% 50%'], ['inverno', 'Pico nevado', '50% 40%']];
 // Este trecho vai igual para a página inicial e para temporada.js
 const codigo = (fotos) => `const TEMPORADA = ${JSON.stringify(TEMPORADA)};
 const FOTOS = ${JSON.stringify(Object.fromEntries(FOTOS.map(([k, n, pos]) => [k, { url: fotos(k), nome: n, pos }])))};

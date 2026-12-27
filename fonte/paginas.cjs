@@ -11,7 +11,7 @@ const V = {
   verao: ['@evento-de-verao', 'acampamento', 'Evento de Verão', 'Temporada ' + TEMPORADA.ativa],
   ...V_EV,
   yaikin: ['@yaikin', 'yaikin', 'Seminário Yaikin', 'A partir de 14 de fevereiro'],
-  kainapi: ['@kainapi', 'fogueira', 'Kainapi', 'Cerimônia da tenda de suor'],
+  kainapi: ['@kainapi', 'tenda', 'Kainapi', 'Cerimônia da tenda de suor', '62% 40%'],
   pos: ['@pos-graduacao', 'inverno', 'Pós-graduação', 'Começa em 20 de fevereiro'],
   master: ['@masterclass', 'rio', 'Masterclass', '7 de janeiro, 19h, gratuita'],
   escolas: ['@escolas', 'pico', 'Quatro elementos', 'Terra, Água, Ar e Fogo'],
@@ -36,7 +36,7 @@ const viagem = [
 // Todas as páginas de evento têm a mesma estrutura. O que for mudado no painel (data-ev) substitui o texto daqui.
 const SOBRE = {
   soma: [['Voltar ao simples', ['Soma Soul usa a simplicidade da natureza como ponto de partida. Práticas antigas e contemporâneas ajudam a soltar a tensão, afinar os sentidos e refazer a ligação entre corpo e alma.']], ['No caminho', ['Kainapi', 'Banhos de rio e de ervas', 'Yoga e meditação', 'Dança livre e dançaterapia', 'Caminhadas no bosque', 'Cerimônias e canto']]],
-  surya: [['Uma semana para se transformar', ['Surya Week é um mergulho para quem quer conhecer melhor o próprio potencial. Em meio à mata e às montanhas, cada elemento abre uma porta: corpo, emoções, mente e espírito.']], ['Os quatro elementos', ['Terra: corpo e vitalidade', 'Água: emoções e tribo', 'Ar: clareza e criatividade', 'Fogo: espírito e entusiasmo']]],
+  surya: [['Uma semana para se transformar', ['Surya Week é um mergulho para quem quer conhecer melhor o próprio potencial. Em meio à mata e às montanhas, cada elemento abre uma porta: corpo, emoções, mente e espírito.']], ['Os quatro elementos', ['Terra: corpo e vitalidade', 'Água: emoções e tribo', 'Ar: clareza e criatividade', 'Fogo: espírito e entusiasmo']], ['Quem conduz', ['Suryavan Solar, fundador da Condor Blanco, é quem dá o curso. Ele criou o caminho dos 4 elementos com Sol Deva Nita e acompanha o grupo durante a semana.']]],
   tipi: [['Um tempo entre mulheres', ['O Tipi da Lua é um retiro feminino, com programação própria dentro do Evento de Verão.', 'As atividades e a condução ainda não foram divulgadas. Fale com a equipe para receber as informações assim que saírem.']]]
 };
 function paginaEvento(e, sobre = []) {
@@ -45,15 +45,15 @@ function paginaEvento(e, sobre = []) {
   return { slug: novo ? 'evento' : pg(e).slice(1), dc: novo ? 'Evento' : e.pagina.replace('.dc.html', ''), mod: e.id, titulo: e.nome, html:
     `<header class="capa"><img data-ev="foto" src="fotos/${e.foto}.jpg" alt="" style="object-position: ${posDe(e.foto)}"><div><a class="volta" href="@evento-de-verao">Evento de Verão</a><p class="quando" data-ev="quando">${quandoEvento(e)}</p><h1 data-ev="nome" style="overflow-wrap: anywhere">${e.nome}</h1><p class="lead" data-ev="texto">${e.texto}</p>${bots(equipe('Quero conversar com a equipe'))}</div></header>`
     + `<dl class="fatos">${fato('Quando', 'quando', quandoEvento(e))}<div><dt>Onde</dt><dd>Montanha Condor Blanco, Chile</dd></div>${fato('Duração', 'dias', dias)}${fato('Condução', 'conducao', e.conducao)}${fato('Para quem', 'publico', e.publico)}</dl>`
-    + (sobre[0] ? duo(sobre[0][0], p(...sobre[0][1])) : '') + (sobre[1] ? duo(sobre[1][0], lst(sobre[1][1]), 'esc') : '')
+    + (sobre[0] ? duo(sobre[0][0], p(...sobre[0][1])) : '') + (sobre[1] ? duo(sobre[1][0], lst(sobre[1][1]), 'esc') : '') + (sobre[2] ? duo(sobre[2][0], p(...sobre[2][1]), 'med') : '')
     + `<div data-varias${(e.saidas || []).length > 1 ? '' : ' hidden'}>${duo('Escolha a sua data', '<ul class="lst" data-saidas></ul>')}</div>`
     + duo('Como participar', passos([['Conversa', 'Você conta o que procura e tira dúvidas com a equipe.'], ['Escolha', 'Juntos, vocês definem o evento e a hospedagem.'], ['Inscrição', 'Com a vaga confirmada, chega o guia de viagem.']]))
     + lugar + sec(`<h2 style="margin-bottom: 30px">Também no Evento de Verão</h2><div class="tres" data-temporada="outros">${EVS.filter((x) => x.id !== e.id).map((x) => require('./base.cjs').cart(V_EV[x.id])).join('')}</div>`, 'med') };
 }
 module.exports = [
 { slug: 'kainapi', dc: 'Kainapi', mod: 'kainapi', titulo: 'Kainapi', html:
-  capa({ f: 'fogueira', alt: 'Fogueira com toras em volta, dentro de uma tenda', pos: '30% 100%', h1: 'Kainapi', lead: 'Uma tenda baixa, pedras quentes, ervas e canto. É a tenda de suor no jeito da Condor Blanco.', b: [equipe('Quero participar'), bot('Como acontece', '#como', 'b2')] })
-  + duo('O que é', p('Outros povos chamam esta cerimônia de inipi ou temazcal. No Kainapi, a tenda é montada segundo uma geometria sagrada, e quem entra se volta para a própria origem e para a Mãe Terra.', 'Lá dentro, o calor traz à tona medos, angústias e lembranças. O silêncio, as rezas, os aromas e as canções abrem espaço para sentir e meditar. Não se usa nenhuma substância psicoativa.'))
+  dupla({ f: 'tenda', alt: 'Tenda de suor vermelha soltando vapor, com a fogueira das pedras na frente', pos: '55% 40%', cor: '#2b0f08', h1: 'Kainapi', lead: 'Uma tenda baixa, pedras quentes, ervas e canto. É a tenda de suor no jeito da Condor Blanco.', b: [equipe('Quero participar'), bot('Como acontece', '#como', 'b2')] })
+  + duo('O que é', p('Outros povos chamam esta cerimônia de temazcal, inipi ou sweat lodge. No Kainapi, a tenda é montada segundo uma geometria sagrada, e quem entra se volta para a própria origem e para a Mãe Terra.', 'Lá dentro, o calor traz à tona medos, angústias e lembranças. O silêncio, as rezas, os aromas e as canções abrem espaço para sentir e meditar. Não se usa nenhuma substância psicoativa.'))
   + sec(`<h2 style="margin-bottom: 36px">Os elementos dentro da tenda</h2>${quatro([['Tenda', 'Escura e acolhedora, representa o ventre da Mãe Terra.'], ['Fogo e pedras', 'O fogo aquece as pedras, chamadas de anciãs por serem as moradoras mais antigas do planeta.'], ['Plantas e água', 'Ervas e água viram vapor e banham quem está na roda.'], ['Ar e calor', 'Com a respiração e o calor, a mente se aquieta e a escuta se volta para dentro.']])}`, 'esc', 'como')
   + duo('Um para cada estação', p('O Kainapi costuma marcar a virada das estações, nos solstícios e equinócios.') + `<div style="margin-top: 26px">${passos([['Outono', 'Tempo de soltar o que já secou e deixar o passado para trás.'], ['Inverno', 'Noites longas e recolhimento, para quem chega leve a um novo processo.'], ['Primavera', 'A força da vida reaparece na terra e dentro de cada um.'], ['Verão', 'Auge da luz e da expansão, e também o começo da volta para dentro.']])}</div>`)
   + duo('Onde tem nesta temporada', lst(['<b>Florianópolis, Brasil</b><br>Temporada de verão', '<b>Montanha Condor Blanco, Chile</b><br>Kainapi Fest, e cerimônias dentro do Evento de Verão'], 'um') + `<p style="margin-top: 20px">As próximas datas serão publicadas aqui pela equipe de cada país. Valores e grupos são combinados com quem convidou você ou com a equipe.</p>`, 'med')
