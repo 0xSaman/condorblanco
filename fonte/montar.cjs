@@ -66,7 +66,7 @@ fs.writeFileSync(O+'temporada.js','// Gerado de fonte/temporada.json\n'+troca(co
 const ALT=fs.existsSync(__dirname+'/alturas.json')?JSON.parse(fs.readFileSync(__dirname+'/alturas.json')):{};
 for(const x of PG){const l=x.lang||'pt',t=T[l],
  menu=t.menu.map(([h,n])=>`<a href="@${h}"${h===x.slug?' aria-current="page"':''}>${n}</a>`).join(''),
- corpo=`<div class="topo"><div class="casa">${LG.defs}<a class="marca" href="@inicio">${LG.logo("50px")}</a><span class="selo">${l==='es'?'Propuesta':'Proposta'}</span></div><nav aria-label="${t.nav}">${menu}</nav><div class="fim"><a class="so-tela" href="@${t.outra[0]}" lang="${t.outra[2]}">${t.outra[1]}</a><a class="so-tela entrar" href="Jornada.dc.html">${t.entrar}</a><details class="menu-cel"><summary>Menu</summary><div><a href="@inicio">${l==='es'?'Inicio':'Início'}</a>${menu}<a href="@equipe">${l==='es'?'Equipo':'Equipe'}</a><a href="@${t.outra[0]}" lang="${t.outra[2]}">${t.outra[1]}</a></div></details></div></div>
+ corpo=`<div class="topo"><div class="casa">${LG.defs}<a class="marca" href="@inicio">${LG.logo("50px")}</a></div><nav aria-label="${t.nav}">${menu}</nav><div class="fim"><a class="so-tela" href="@${t.outra[0]}" lang="${t.outra[2]}">${t.outra[1]}</a><a class="so-tela entrar" href="Jornada.dc.html">${t.entrar}</a><details class="menu-cel"><summary>Menu</summary><div><a href="@inicio">${l==='es'?'Inicio':'Início'}</a>${menu}<a href="@equipe">${l==='es'?'Equipo':'Equipe'}</a><a href="@${t.outra[0]}" lang="${t.outra[2]}">${t.outra[1]}</a></div></details></div></div>
 <main data-pagina="${x.mod}">
 ${x.html}
 </main>

@@ -13,7 +13,7 @@ body{margin:0;background:#17281f}
 .pg ul,.pg ol,.pg dl,.pg dd{margin:0;padding:0;list-style:none}
 .pg img{display:block;width:100%;height:100%;object-fit:cover}
 .pg .marca{display:block;flex:none;color:var(--logo,#e0c083)}
-.casa{display:flex;align-items:center;gap:14px}.selo{font-size:15px;font-weight:500}
+.casa{display:flex;align-items:center;gap:14px}
 .topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;padding:10px clamp(20px, 5vw, 72px);background:#17281f;color:#edf2ec;font-size:17px;font-weight:500}
 .topo nav{display:flex;gap:36px}.topo nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 .topo nav a[aria-current]{box-shadow:inset 0 -2px #f0b45a}
